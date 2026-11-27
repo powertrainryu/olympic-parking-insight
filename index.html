@@ -330,7 +330,7 @@ footer b{color:#f2f2f2;font-weight:500}
   </div>
 </section>
 
-<section class="field-full">
+<section>
   <div class="wrap stack">
     <h2>출차는 분당 25대에서<br>더 오르지 않습니다</h2>
     <div class="narrow">
@@ -516,14 +516,14 @@ function chart(curves, cap){
   const x=i=>P.l+i*(W-P.l-P.r)/(times.length-1);
   const maxV=Math.max(cap*1.3,...series.flatMap(s=>s.v.filter(v=>v!=null)));
   const y=v=>P.t+(1-v/maxV)*(H-P.t-P.b);
-  const col=['#f4f6f5','#86c9bb'];
+  const col=['#8e1d28','#0f5047'];
   let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="공연일 밤 출차량이 분당 ${cap}대 수준에서 평평해지는 곡선">`;
   for(let g=1;g<=4;g++){const v=maxV*g/4;
-    s+=`<text x="${P.l-10}" y="${y(v)+5}" text-anchor="end" font-size="13" fill="rgba(244,246,245,.75)">${v.toFixed(0)}</text>`;}
-  s+=`<rect x="${P.l}" y="${y(maxV)}" width="${W-P.l-P.r}" height="${y(cap)-y(maxV)}" fill="rgba(244,246,245,.14)"/>`
-   + `<text x="${W-P.r}" y="${y(cap)-11}" text-anchor="end" font-size="14" font-weight="600" fill="#f4f6f5">출차 처리율 상한 ${cap} 대/분</text>`;
+    s+=`<text x="${P.l-10}" y="${y(v)+5}" text-anchor="end" font-size="13" fill="#474c4f">${v.toFixed(0)}</text>`;}
+  s+=`<rect x="${P.l}" y="${y(maxV)}" width="${W-P.l-P.r}" height="${y(cap)-y(maxV)}" fill="rgba(20,23,26,.08)"/>`
+   + `<text x="${W-P.r}" y="${y(cap)-11}" text-anchor="end" font-size="14" font-weight="600" fill="#14171a">출차 처리율 상한 ${cap} 대/분</text>`;
   times.forEach((t,i)=>{ if(t.endsWith(':00'))
-    s+=`<text x="${x(i)}" y="${H-P.b+20}" text-anchor="middle" font-size="13" fill="rgba(244,246,245,.75)">${t}</text>`;});
+    s+=`<text x="${x(i)}" y="${H-P.b+20}" text-anchor="middle" font-size="13" fill="#474c4f">${t}</text>`;});
   series.forEach((ser,ki)=>{
     const rp=ser.r.map((v,i)=>v==null?null:[x(i),y(v)]).filter(Boolean);
     s+=`<path d="${rp.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')}" fill="none" stroke="${col[ki]}" stroke-width="1" opacity=".25"/>`;
