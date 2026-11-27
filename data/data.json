@@ -1,0 +1,1486 @@
+{
+ "meta": {
+  "built": "2026-11-28",
+  "sources": [
+   {
+    "name": "차량 입출차 정보",
+    "org": "한국체육산업개발",
+    "period": "2024-07",
+    "rows": "215,528"
+   },
+   {
+    "name": "주차장 혼잡도",
+    "org": "한국체육산업개발",
+    "period": "2025",
+    "rows": "669"
+   },
+   {
+    "name": "차량입출차·공연·날씨 연계 정보",
+    "org": "한국체육산업개발",
+    "period": "2025",
+    "rows": "7,803"
+   },
+   {
+    "name": "주차 월별 이용현황",
+    "org": "한국체육산업개발",
+    "period": "2023~2025",
+    "rows": "72"
+   }
+  ]
+ },
+ "exit": {
+  "eventCurve": {
+   "00:00": 23.4,
+   "00:15": 20.0,
+   "00:30": 21.3,
+   "00:45": 20.0,
+   "01:00": 27.3,
+   "01:15": 11.3,
+   "01:30": 14.7,
+   "01:45": 8.8,
+   "02:00": 14.0,
+   "02:15": 6.7,
+   "02:30": 8.0,
+   "02:45": 8.0,
+   "03:00": 8.0,
+   "03:15": 8.0,
+   "03:30": 9.0,
+   "03:45": 7.3,
+   "04:00": 6.0,
+   "04:15": 12.0,
+   "04:30": 5.6,
+   "04:45": 8.6,
+   "05:00": 9.7,
+   "05:15": 11.4,
+   "05:30": 19.4,
+   "05:45": 24.6,
+   "06:00": 31.4,
+   "06:15": 30.3,
+   "06:30": 40.6,
+   "06:45": 185.7,
+   "07:00": 268.6,
+   "07:15": 112.6,
+   "07:30": 141.1,
+   "07:45": 172.0,
+   "08:00": 214.9,
+   "08:15": 226.9,
+   "08:30": 221.1,
+   "08:45": 262.9,
+   "09:00": 295.4,
+   "09:15": 260.6,
+   "09:30": 274.3,
+   "09:45": 360.0,
+   "10:00": 460.0,
+   "10:15": 456.0,
+   "10:30": 462.9,
+   "10:45": 460.0,
+   "11:00": 523.4,
+   "11:15": 518.3,
+   "11:30": 474.9,
+   "11:45": 504.6,
+   "12:00": 605.1,
+   "12:15": 590.9,
+   "12:30": 608.0,
+   "12:45": 676.6,
+   "13:00": 556.6,
+   "13:15": 535.4,
+   "13:30": 514.3,
+   "13:45": 464.0,
+   "14:00": 440.6,
+   "14:15": 408.6,
+   "14:30": 488.0,
+   "14:45": 462.3,
+   "15:00": 570.3,
+   "15:15": 633.1,
+   "15:30": 662.3,
+   "15:45": 738.3,
+   "16:00": 626.9,
+   "16:15": 604.0,
+   "16:30": 613.7,
+   "16:45": 561.1,
+   "17:00": 646.9,
+   "17:15": 572.6,
+   "17:30": 534.9,
+   "17:45": 547.4,
+   "18:00": 525.7,
+   "18:15": 421.7,
+   "18:30": 497.1,
+   "18:45": 596.6,
+   "19:00": 428.0,
+   "19:15": 424.0,
+   "19:30": 384.6,
+   "19:45": 361.7,
+   "20:00": 501.7,
+   "20:15": 600.6,
+   "20:30": 745.7,
+   "20:45": 641.7,
+   "21:00": 521.7,
+   "21:15": 530.9,
+   "21:30": 542.3,
+   "21:45": 415.4,
+   "22:00": 289.7,
+   "22:15": 203.4,
+   "22:30": 196.6,
+   "22:45": 189.7,
+   "23:00": 98.3,
+   "23:15": 63.4,
+   "23:30": 51.4,
+   "23:45": 51.4
+  },
+  "weekdayCurve": {
+   "00:00": 12.6,
+   "00:15": 11.3,
+   "00:30": 11.4,
+   "00:45": 9.4,
+   "01:00": 9.0,
+   "01:15": 8.2,
+   "01:30": 10.3,
+   "01:45": 12.3,
+   "02:00": 7.5,
+   "02:15": 8.6,
+   "02:30": 8.0,
+   "02:45": 11.6,
+   "03:00": 9.1,
+   "03:15": 7.3,
+   "03:30": 8.0,
+   "03:45": 12.3,
+   "04:00": 14.5,
+   "04:15": 6.8,
+   "04:30": 7.5,
+   "04:45": 7.3,
+   "05:00": 10.1,
+   "05:15": 17.1,
+   "05:30": 24.2,
+   "05:45": 42.0,
+   "06:00": 39.8,
+   "06:15": 36.5,
+   "06:30": 85.5,
+   "06:45": 345.6,
+   "07:00": 640.5,
+   "07:15": 403.5,
+   "07:30": 290.7,
+   "07:45": 348.2,
+   "08:00": 597.3,
+   "08:15": 681.3,
+   "08:30": 530.9,
+   "08:45": 428.9,
+   "09:00": 280.2,
+   "09:15": 280.0,
+   "09:30": 257.3,
+   "09:45": 334.5,
+   "10:00": 410.2,
+   "10:15": 547.8,
+   "10:30": 439.5,
+   "10:45": 414.7,
+   "11:00": 529.5,
+   "11:15": 615.1,
+   "11:30": 504.0,
+   "11:45": 406.0,
+   "12:00": 557.8,
+   "12:15": 597.3,
+   "12:30": 458.9,
+   "12:45": 480.0,
+   "13:00": 373.6,
+   "13:15": 361.8,
+   "13:30": 358.4,
+   "13:45": 325.5,
+   "14:00": 366.5,
+   "14:15": 352.0,
+   "14:30": 309.5,
+   "14:45": 277.8,
+   "15:00": 374.9,
+   "15:15": 446.9,
+   "15:30": 404.2,
+   "15:45": 447.6,
+   "16:00": 464.0,
+   "16:15": 485.6,
+   "16:30": 403.6,
+   "16:45": 412.0,
+   "17:00": 525.5,
+   "17:15": 520.4,
+   "17:30": 424.4,
+   "17:45": 405.6,
+   "18:00": 537.8,
+   "18:15": 533.8,
+   "18:30": 419.5,
+   "18:45": 367.8,
+   "19:00": 411.8,
+   "19:15": 426.4,
+   "19:30": 304.9,
+   "19:45": 313.6,
+   "20:00": 454.2,
+   "20:15": 445.8,
+   "20:30": 313.3,
+   "20:45": 353.8,
+   "21:00": 559.6,
+   "21:15": 507.6,
+   "21:30": 305.6,
+   "21:45": 332.9,
+   "22:00": 529.8,
+   "22:15": 368.5,
+   "22:30": 91.1,
+   "22:45": 52.5,
+   "23:00": 37.5,
+   "23:15": 24.5,
+   "23:30": 20.4,
+   "23:45": 19.5
+  },
+  "observedCapPerMin": 25.0,
+  "plateau": [
+   {
+    "date": "2024-07-21",
+    "perMin": 25.0,
+    "from": "20:15",
+    "max5": 132,
+    "maxPerMin": 26.4
+   },
+   {
+    "date": "2024-07-20",
+    "perMin": 24.7,
+    "from": "21:15",
+    "max5": 140,
+    "maxPerMin": 28.0
+   },
+   {
+    "date": "2024-07-13",
+    "perMin": 17.8,
+    "from": "20:25",
+    "max5": 110,
+    "maxPerMin": 22.0
+   },
+   {
+    "date": "2024-07-28",
+    "perMin": 17.1,
+    "from": "19:10",
+    "max5": 93,
+    "maxPerMin": 18.6
+   },
+   {
+    "date": "2024-07-14",
+    "perMin": 16.8,
+    "from": "20:00",
+    "max5": 104,
+    "maxPerMin": 20.8
+   },
+   {
+    "date": "2024-07-27",
+    "perMin": 15.3,
+    "from": "12:35",
+    "max5": 109,
+    "maxPerMin": 21.8
+   },
+   {
+    "date": "2024-07-12",
+    "perMin": 13.3,
+    "from": "17:50",
+    "max5": 78,
+    "maxPerMin": 15.6
+   }
+  ],
+  "peakCurves": {
+   "2024-07-21": {
+    "17:00": 51,
+    "17:05": 55,
+    "17:10": 48,
+    "17:15": 44,
+    "17:20": 39,
+    "17:25": 35,
+    "17:30": 40,
+    "17:35": 37,
+    "17:40": 31,
+    "17:45": 40,
+    "17:50": 35,
+    "17:55": 43,
+    "18:00": 38,
+    "18:05": 20,
+    "18:10": 42,
+    "18:15": 35,
+    "18:20": 27,
+    "18:25": 28,
+    "18:30": 30,
+    "18:35": 40,
+    "18:40": 72,
+    "18:45": 97,
+    "18:50": 89,
+    "18:55": 68,
+    "19:00": 45,
+    "19:05": 42,
+    "19:10": 38,
+    "19:15": 40,
+    "19:20": 38,
+    "19:25": 37,
+    "19:30": 49,
+    "19:35": 39,
+    "19:40": 49,
+    "19:45": 59,
+    "19:50": 55,
+    "19:55": 37,
+    "20:00": 30,
+    "20:05": 29,
+    "20:10": 55,
+    "20:15": 109,
+    "20:20": 132,
+    "20:25": 119,
+    "20:30": 131,
+    "20:35": 131,
+    "20:40": 129,
+    "20:45": 102,
+    "20:50": 61,
+    "20:55": 32,
+    "21:00": 39,
+    "21:05": 31,
+    "21:10": 34,
+    "21:15": 49,
+    "21:20": 26,
+    "21:25": 16,
+    "21:30": 15,
+    "21:35": 26,
+    "21:40": 30,
+    "21:45": 46,
+    "21:50": 71,
+    "21:55": 33,
+    "22:00": 30,
+    "22:05": 31,
+    "22:10": 41,
+    "22:15": 23,
+    "22:20": 28,
+    "22:25": 20,
+    "22:30": 17,
+    "22:35": 15,
+    "22:40": 16,
+    "22:45": 11,
+    "22:50": 8,
+    "22:55": 15,
+    "23:00": 14,
+    "23:05": 10,
+    "23:10": 4,
+    "23:15": 8,
+    "23:20": 13,
+    "23:25": 8,
+    "23:30": 7,
+    "23:35": 11,
+    "23:40": 15,
+    "23:45": 23,
+    "23:50": 11,
+    "23:55": 14
+   },
+   "2024-07-20": {
+    "17:00": 72,
+    "17:05": 97,
+    "17:10": 80,
+    "17:15": 68,
+    "17:20": 66,
+    "17:25": 72,
+    "17:30": 60,
+    "17:35": 75,
+    "17:40": 77,
+    "17:45": 62,
+    "17:50": 65,
+    "17:55": 61,
+    "18:00": 57,
+    "18:05": 62,
+    "18:10": 36,
+    "18:15": 36,
+    "18:20": 32,
+    "18:25": 57,
+    "18:30": 39,
+    "18:35": 42,
+    "18:40": 72,
+    "18:45": 63,
+    "18:50": 49,
+    "18:55": 35,
+    "19:00": 32,
+    "19:05": 36,
+    "19:10": 15,
+    "19:15": 27,
+    "19:20": 10,
+    "19:25": 16,
+    "19:30": 19,
+    "19:35": 19,
+    "19:40": 13,
+    "19:45": 16,
+    "19:50": 11,
+    "19:55": 13,
+    "20:00": 12,
+    "20:05": 19,
+    "20:10": 20,
+    "20:15": 14,
+    "20:20": 25,
+    "20:25": 15,
+    "20:30": 25,
+    "20:35": 35,
+    "20:40": 63,
+    "20:45": 75,
+    "20:50": 55,
+    "20:55": 52,
+    "21:00": 56,
+    "21:05": 59,
+    "21:10": 97,
+    "21:15": 108,
+    "21:20": 128,
+    "21:25": 140,
+    "21:30": 126,
+    "21:35": 127,
+    "21:40": 113,
+    "21:45": 105,
+    "21:50": 75,
+    "21:55": 54,
+    "22:00": 24,
+    "22:05": 43,
+    "22:10": 32,
+    "22:15": 23,
+    "22:20": 23,
+    "22:25": 12,
+    "22:30": 20,
+    "22:35": 18,
+    "22:40": 11,
+    "22:45": 15,
+    "22:50": 8,
+    "22:55": 13,
+    "23:00": 4,
+    "23:05": 7,
+    "23:10": 5,
+    "23:15": 10,
+    "23:20": 8,
+    "23:25": 11,
+    "23:30": 7,
+    "23:35": 9,
+    "23:40": 5,
+    "23:45": 6,
+    "23:50": 1,
+    "23:55": 1
+   }
+  }
+ },
+ "waves": [
+  {
+   "date": "2024-07-20",
+   "dow": "토",
+   "from": "21:15",
+   "to": "21:50",
+   "max5": 140,
+   "maxPerMin": 28.0,
+   "minutesAtCap": 35,
+   "excess": 1541
+  },
+  {
+   "date": "2024-07-21",
+   "dow": "일",
+   "from": "20:15",
+   "to": "20:50",
+   "max5": 132,
+   "maxPerMin": 26.4,
+   "minutesAtCap": 35,
+   "excess": 1331
+  },
+  {
+   "date": "2024-07-12",
+   "dow": "금",
+   "from": "-",
+   "to": "-",
+   "max5": 78,
+   "maxPerMin": 15.6,
+   "minutesAtCap": 0,
+   "excess": 1180
+  },
+  {
+   "date": "2024-07-13",
+   "dow": "토",
+   "from": "20:35",
+   "to": "20:40",
+   "max5": 110,
+   "maxPerMin": 22.0,
+   "minutesAtCap": 5,
+   "excess": 712
+  },
+  {
+   "date": "2024-07-28",
+   "dow": "일",
+   "from": "-",
+   "to": "-",
+   "max5": 93,
+   "maxPerMin": 18.6,
+   "minutesAtCap": 0,
+   "excess": 613
+  },
+  {
+   "date": "2024-07-14",
+   "dow": "일",
+   "from": "20:00",
+   "to": "20:10",
+   "max5": 104,
+   "maxPerMin": 20.8,
+   "minutesAtCap": 10,
+   "excess": 592
+  },
+  {
+   "date": "2024-07-27",
+   "dow": "토",
+   "from": "15:45",
+   "to": "15:50",
+   "max5": 109,
+   "maxPerMin": 21.8,
+   "minutesAtCap": 5,
+   "excess": 586
+  }
+ ],
+ "stay": {
+  "medianMin": 74,
+  "n": 215159
+ },
+ "buckets": [
+  {
+   "label": "공연 없음",
+   "days": 18,
+   "n": 99,
+   "full": 12,
+   "busy": 43,
+   "free": 44,
+   "fullRate": 12
+  },
+  {
+   "label": "5천 명 미만",
+   "days": 7,
+   "n": 57,
+   "full": 25,
+   "busy": 27,
+   "free": 5,
+   "fullRate": 44
+  },
+  {
+   "label": "5천~1만 명",
+   "days": 7,
+   "n": 59,
+   "full": 24,
+   "busy": 22,
+   "free": 13,
+   "fullRate": 41
+  },
+  {
+   "label": "1만~1.5만 명",
+   "days": 28,
+   "n": 160,
+   "full": 76,
+   "busy": 56,
+   "free": 28,
+   "fullRate": 48
+  },
+  {
+   "label": "1.5만 명 이상",
+   "days": 25,
+   "n": 204,
+   "full": 101,
+   "busy": 62,
+   "free": 41,
+   "fullRate": 50
+  }
+ ],
+ "bucketsAll": [
+  {
+   "label": "공연 없음",
+   "days": 18,
+   "n": 107,
+   "full": 15,
+   "busy": 43,
+   "free": 49,
+   "fullRate": 14
+  },
+  {
+   "label": "5천 명 미만",
+   "days": 7,
+   "n": 90,
+   "full": 27,
+   "busy": 39,
+   "free": 24,
+   "fullRate": 30
+  },
+  {
+   "label": "5천~1만 명",
+   "days": 7,
+   "n": 82,
+   "full": 24,
+   "busy": 25,
+   "free": 33,
+   "fullRate": 29
+  },
+  {
+   "label": "1만~1.5만 명",
+   "days": 29,
+   "n": 186,
+   "full": 83,
+   "busy": 59,
+   "free": 44,
+   "fullRate": 45
+  },
+  {
+   "label": "1.5만 명 이상",
+   "days": 25,
+   "n": 204,
+   "full": 101,
+   "busy": 62,
+   "free": 41,
+   "fullRate": 50
+  }
+ ],
+ "hourMix": {
+  "공연 없음": {
+   "9": 7,
+   "10": 15,
+   "11": 8,
+   "13": 12,
+   "14": 25,
+   "15": 21,
+   "16": 11,
+   "17": 3,
+   "18": 5
+  },
+  "1만+": {
+   "8": 2,
+   "9": 28,
+   "10": 53,
+   "11": 39,
+   "12": 14,
+   "13": 94,
+   "14": 67,
+   "15": 49,
+   "16": 20,
+   "17": 7,
+   "19": 3,
+   "20": 13,
+   "21": 1
+  },
+  "공연": {
+   "10": 29,
+   "11": 14,
+   "12": 10,
+   "13": 27,
+   "14": 10,
+   "15": 13,
+   "16": 13,
+   "17": 6,
+   "18": 23,
+   "21": 27
+  }
+ },
+ "zones": [
+  {
+   "zone": "P10",
+   "n": 11,
+   "fullRate": 82
+  },
+  {
+   "zone": "P9",
+   "n": 18,
+   "fullRate": 61
+  },
+  {
+   "zone": "P11",
+   "n": 29,
+   "fullRate": 59
+  },
+  {
+   "zone": "P8",
+   "n": 26,
+   "fullRate": 54
+  },
+  {
+   "zone": "P5",
+   "n": 45,
+   "fullRate": 53
+  },
+  {
+   "zone": "P6",
+   "n": 47,
+   "fullRate": 53
+  },
+  {
+   "zone": "P4",
+   "n": 41,
+   "fullRate": 51
+  },
+  {
+   "zone": "P7",
+   "n": 22,
+   "fullRate": 50
+  },
+  {
+   "zone": "P2",
+   "n": 43,
+   "fullRate": 40
+  },
+  {
+   "zone": "P1B",
+   "n": 43,
+   "fullRate": 35
+  },
+  {
+   "zone": "P1A",
+   "n": 39,
+   "fullRate": 33
+  }
+ ],
+ "days": [
+  {
+   "date": "2025-01-01",
+   "aud": 2700,
+   "name": "김희재 콘서트 HEERE WE GO"
+  },
+  {
+   "date": "2025-01-04",
+   "aud": 2700,
+   "name": "김희재 콘서트 HEERE WE GO"
+  },
+  {
+   "date": "2025-01-05",
+   "aud": 2700,
+   "name": "김희재 콘서트 HEERE WE GO"
+  },
+  {
+   "date": "2025-01-10",
+   "aud": 9008,
+   "name": "나훈아 2024 고마웠습니다-라스트 콘서트(LAST CONCERT)"
+  },
+  {
+   "date": "2025-01-11",
+   "aud": 9008,
+   "name": "나훈아 2024 고마웠습니다-라스트 콘서트(LAST CONCERT)"
+  },
+  {
+   "date": "2025-01-12",
+   "aud": 13588,
+   "name": "나훈아 2024 고마웠습니다-라스트 콘서트(LAST CONCERT)"
+  },
+  {
+   "date": "2025-01-17",
+   "aud": 5654,
+   "name": "GFRIEND 10th Anniversary < Season of Memories >, I.M WORLD TOUR 〈Off The Beat〉 FINAL IN SEOUL"
+  },
+  {
+   "date": "2025-01-18",
+   "aud": 13454,
+   "name": "GFRIEND 10th Anniversary < Season of Memories >, I.M WORLD TOUR 〈Off The Beat〉 FINAL IN SEOUL , 2025 DAVICHI CONCERT 〈A Stitch in Time〉"
+  },
+  {
+   "date": "2025-01-19",
+   "aud": 13454,
+   "name": "2025 DAVICHI CONCERT 〈A Stitch in Time〉, GFRIEND 10th Anniversary < Season of Memories >, I.M WORLD TOUR 〈Off The Beat〉 FINAL IN SEOUL"
+  },
+  {
+   "date": "2025-01-25",
+   "aud": 14860,
+   "name": "2025 SUHO CONCERT 〈SU:HOMME〉 ENCORE , 터치드(TOUCHED) 단독 콘서트 HIGHLIGHT Ⅲ , 2025 BABYMONSTER 1st WORLD TOUR 〈HELLO MONSTERS〉 IN SEOUL"
+  },
+  {
+   "date": "2025-01-26",
+   "aud": 14860,
+   "name": "2025 SUHO CONCERT 〈SU:HOMME〉 ENCORE"
+  },
+  {
+   "date": "2025-01-31",
+   "aud": 8600,
+   "name": "THE BOYZ FAN-CON 〈THE B LAND〉"
+  },
+  {
+   "date": "2025-02-01",
+   "aud": 8600,
+   "name": "THE BOYZ FAN-CON 〈THE B LAND〉"
+  },
+  {
+   "date": "2025-02-02",
+   "aud": 8600,
+   "name": "THE BOYZ FAN-CON 〈THE B LAND〉"
+  },
+  {
+   "date": "2025-02-07",
+   "aud": 5152,
+   "name": "2025 검정치마 단독공연 SONGS TO BRING YOU HOME , 2025 LEECHANGSUB SOLO CONCERT 〈The Wayfarer〉 ENCORE"
+  },
+  {
+   "date": "2025-02-08",
+   "aud": 14152,
+   "name": "2025 황영웅 앨범 발매 쇼케이스 PANORAMA : SHOWKING"
+  },
+  {
+   "date": "2025-02-09",
+   "aud": 14152,
+   "name": "2025 황영웅 앨범 발매 쇼케이스 PANORAMA : SHOWKING , 2025 LEECHANGSUB SOLO CONCERT 〈The Wayfarer〉 ENCORE"
+  },
+  {
+   "date": "2025-02-14",
+   "aud": 10549,
+   "name": "2025 TWS 1ST FANMEETING 〈42:CLUB〉 IN SEOUL"
+  },
+  {
+   "date": "2025-02-15",
+   "aud": 14699,
+   "name": "2025 박지현 콘서트 쇼맨쉽 SHOWMANSHIP"
+  },
+  {
+   "date": "2025-02-16",
+   "aud": 14700,
+   "name": "2025 박지현 콘서트 쇼맨쉽 SHOWMANSHIP , 2025 TWS 1ST FANMEETING 〈42:CLUB〉 IN SEOUL"
+  },
+  {
+   "date": "2025-02-21",
+   "aud": 2465,
+   "name": "2025 ONEW CONCERT [ONEW THE LIVE : CONNECTION] IN SEOUL"
+  },
+  {
+   "date": "2025-02-22",
+   "aud": 11465,
+   "name": "2025 영탁 단독 콘서트 TAK SHOW3 - 앙코르"
+  },
+  {
+   "date": "2025-02-23",
+   "aud": 11465,
+   "name": "2025 영탁 단독 콘서트 TAK SHOW3 - 앙코르"
+  },
+  {
+   "date": "2025-02-28",
+   "aud": 11575,
+   "name": "j-hope Tour HOPE ON THE STAGE in SEOUL"
+  },
+  {
+   "date": "2025-03-01",
+   "aud": 16153,
+   "name": "j-hope Tour HOPE ON THE STAGE in SEOUL"
+  },
+  {
+   "date": "2025-03-02",
+   "aud": 11575,
+   "name": "j-hope Tour HOPE ON THE STAGE in SEOUL"
+  },
+  {
+   "date": "2025-03-06",
+   "aud": 4382,
+   "name": "KEHLANI - CRASH WORLD TOUR in Seoul"
+  },
+  {
+   "date": "2025-03-07",
+   "aud": 9066,
+   "name": "TAEYEON CONCERT - The TENSE"
+  },
+  {
+   "date": "2025-03-08",
+   "aud": 9066,
+   "name": "TAEYEON CONCERT - The TENSE"
+  },
+  {
+   "date": "2025-03-09",
+   "aud": 9067,
+   "name": "TAEYEON CONCERT - The TENSE"
+  },
+  {
+   "date": "2025-03-15",
+   "aud": 14950,
+   "name": "2025년 이승환 콘서트 〈HEAVEN〉 - 서울 , 2024-25 aespa LIVE TOUR－SYNK：PARALLEL LINE－ENCORE"
+  },
+  {
+   "date": "2025-03-16",
+   "aud": 11800,
+   "name": "2025년 이승환 콘서트 〈HEAVEN〉 - 서울 , 2024-25 aespa LIVE TOUR－SYNK：PARALLEL LINE－ENCORE"
+  },
+  {
+   "date": "2025-03-21",
+   "aud": 5700,
+   "name": "2025 NCT WISH ASIA TOUR LOG in SEOUL, 2025 BTOB FAN-CON 3,2,1 GO! MELympic 콘서트 주간 3위"
+  },
+  {
+   "date": "2025-03-22",
+   "aud": 13800,
+   "name": "2025 ATEEZ WORLD TOUR [TOWARDS THE LIGHT : WILL TO POWER] FINALE IN SEOUL"
+  },
+  {
+   "date": "2025-03-23",
+   "aud": 13800,
+   "name": "2025 NCT WISH ASIA TOUR LOG in SEOUL"
+  },
+  {
+   "date": "2025-03-28",
+   "aud": 2700,
+   "name": "정동원棟동 이야기話화 3rd 전국투어 콘서트 - 서울"
+  },
+  {
+   "date": "2025-03-29",
+   "aud": 5500,
+   "name": "〈미스터트롯3〉 전국투어 콘서트"
+  },
+  {
+   "date": "2025-03-30",
+   "aud": 5500,
+   "name": "〈미스터트롯3〉 전국투어 콘서트"
+  },
+  {
+   "date": "2025-04-05",
+   "aud": 12800,
+   "name": "EUNHYUK LIVE TOUR 2025 -Limitless: Time- Special in SEOUL, 2025 IVE THE 3RD FAN CONCERT 〈IVE SCOUT〉"
+  },
+  {
+   "date": "2025-04-06",
+   "aud": 12800,
+   "name": "EUNHYUK LIVE TOUR 2025 -Limitless: Time- Special in SEOUL, 2025 IVE THE 3RD FAN CONCERT 〈IVE SCOUT〉"
+  },
+  {
+   "date": "2025-04-12",
+   "aud": 11160,
+   "name": "2025 STAYC TOUR STAY TUNED, 2025 2NE1 CONCERT ［WELCOME BACK］ ENCORE IN SEOUL"
+  },
+  {
+   "date": "2025-04-13",
+   "aud": 11160,
+   "name": "2025 STAYC TOUR STAY TUNED, 2025 2NE1 CONCERT ［WELCOME BACK］ ENCORE IN SEOUL"
+  },
+  {
+   "date": "2025-04-18",
+   "aud": 6000,
+   "name": "2025 ZEROBASEONE FAN-CON［BLUE MANSION］"
+  },
+  {
+   "date": "2025-04-19",
+   "aud": 8900,
+   "name": "2025 OH MY GIRL CONCERT [Milky Way], 2025 ZEROBASEONE FAN-CON［BLUE MANSION］"
+  },
+  {
+   "date": "2025-04-20",
+   "aud": 8900,
+   "name": "2025 OH MY GIRL CONCERT [Milky Way], 2025 ZEROBASEONE FAN-CON［BLUE MANSION］"
+  },
+  {
+   "date": "2025-04-26",
+   "aud": 10000,
+   "name": "2024-25 TAEMIN WORLD TOUR [Ephemeral Gaze] Finale"
+  },
+  {
+   "date": "2025-04-27",
+   "aud": 10000,
+   "name": "2024-25 TAEMIN WORLD TOUR [Ephemeral Gaze] Finale"
+  },
+  {
+   "date": "2025-05-02",
+   "aud": 2500,
+   "name": "Xdinary Heroes〈Beautiful Mind〉World Tour in SEOUL"
+  },
+  {
+   "date": "2025-05-03",
+   "aud": 16000,
+   "name": "YUURI ARENA LIVE 2025 at SEOUL, Xdinary Heroes〈Beautiful Mind〉World Tour in SEOUL"
+  },
+  {
+   "date": "2025-05-04",
+   "aud": 16000,
+   "name": "YUURI ARENA LIVE 2025 at SEOUL, Xdinary Heroes〈Beautiful Mind〉World Tour in SEOUL"
+  },
+  {
+   "date": "2025-05-05",
+   "aud": 2500,
+   "name": "Xdinary Heroes〈Beautiful Mind〉World Tour in SEOUL"
+  },
+  {
+   "date": "2025-05-09",
+   "aud": 15200,
+   "name": "DAY6 3RD WORLD TOUR〈FOREVER YOUNG〉FINALE in SEOUL"
+  },
+  {
+   "date": "2025-05-10",
+   "aud": 19250,
+   "name": "DAY6 3RD WORLD TOUR〈FOREVER YOUNG〉FINALE in SEOUL, 2025 N.Flying LIVE ＆CON4 : FULL CIRCLE"
+  },
+  {
+   "date": "2025-05-11",
+   "aud": 19250,
+   "name": "2025 N.Flying LIVE ＆CON4 : FULL CIRCLE"
+  },
+  {
+   "date": "2025-05-16",
+   "aud": 18698,
+   "name": "DAY6 3RD WORLD TOUR〈FOREVER YOUNG〉FINALE in SEOUL"
+  },
+  {
+   "date": "2025-05-17",
+   "aud": 22198,
+   "name": "DAY6 3RD WORLD TOUR〈FOREVER YOUNG〉FINALE in SEOUL, 2025 BIBI 1st WORLD TOUR ［EVE］ IN SEOUL"
+  },
+  {
+   "date": "2025-05-18",
+   "aud": 22198,
+   "name": "2025 KAI SOLO CONCERT TOUR 〈KAION〉 IN SEOUL"
+  },
+  {
+   "date": "2025-05-23",
+   "aud": 12029,
+   "name": "SHINee WORLD Ⅶ [E.S.S.A.Y] (Every Stage Shines Around You)"
+  },
+  {
+   "date": "2025-05-24",
+   "aud": 15613,
+   "name": "2025 Jay Park World Tour [Serenades & Body Rolls], SHINee WORLD Ⅶ [E.S.S.A.Y] (Every Stage Shines Around You), [서울] 2025 멜로망스 전국투어 콘서트 〈Romance Station〉"
+  },
+  {
+   "date": "2025-05-25",
+   "aud": 15613,
+   "name": "2025 Jay Park World Tour [Serenades & Body Rolls], [서울] 2025 멜로망스 전국투어 콘서트 〈Romance Station〉"
+  },
+  {
+   "date": "2025-05-30",
+   "aud": 15000,
+   "name": "제17회 서울재즈페스티벌 2025"
+  },
+  {
+   "date": "2025-05-31",
+   "aud": 15000,
+   "name": "제17회 서울재즈페스티벌 2025"
+  },
+  {
+   "date": "2025-06-01",
+   "aud": 15000,
+   "name": "제17회 서울재즈페스티벌 2025"
+  },
+  {
+   "date": "2025-06-07",
+   "aud": 16500,
+   "name": "윤종신 전국투어 콘서트 그때 - 서울"
+  },
+  {
+   "date": "2025-06-08",
+   "aud": 16500,
+   "name": "윤종신 전국투어 콘서트 그때 - 서울, 2025 BAEKHYUN WORLD TOUR 〈Reverie〉 in SEOUL"
+  },
+  {
+   "date": "2025-06-14",
+   "aud": 16500,
+   "name": "뷰티풀 민트 라이프 2025"
+  },
+  {
+   "date": "2025-06-15",
+   "aud": 16500,
+   "name": "뷰티풀 민트 라이프 2025"
+  },
+  {
+   "date": "2025-06-20",
+   "aud": 2800,
+   "name": "［서울］뮤지컬 번개맨 시즌2 - 여름맞이 특별공연"
+  },
+  {
+   "date": "2025-06-21",
+   "aud": 2800,
+   "name": "[서울 앵콜] 2025 박지현 콘서트 쇼맨쉽 SHOWMANSHIP"
+  },
+  {
+   "date": "2025-06-22",
+   "aud": 3200,
+   "name": "[서울 앵콜] 2025 박지현 콘서트 쇼맨쉽 SHOWMANSHIP, ［서울］뮤지컬 번개맨 시즌2 - 여름맞이 특별공연"
+  },
+  {
+   "date": "2025-06-27",
+   "aud": 2173,
+   "name": "2025 PALMTREE ISLAND 3rd GALA CONCERT"
+  },
+  {
+   "date": "2025-06-28",
+   "aud": 20173,
+   "name": "2025 서울파크뮤직페스티벌"
+  },
+  {
+   "date": "2025-06-29",
+   "aud": 20173,
+   "name": "2025 서울파크뮤직페스티벌, 2025 PALMTREE ISLAND 3rd GALA CONCERT"
+  },
+  {
+   "date": "2025-07-04",
+   "aud": 10000,
+   "name": "2025 RIIZE CONCERT TOUR [RIIZING LOUD] IN SEOUL"
+  },
+  {
+   "date": "2025-07-05",
+   "aud": 10000,
+   "name": "2025 RIIZE CONCERT TOUR [RIIZING LOUD] IN SEOUL"
+  },
+  {
+   "date": "2025-07-06",
+   "aud": 10000,
+   "name": "2025 RIIZE CONCERT TOUR [RIIZING LOUD] IN SEOUL"
+  },
+  {
+   "date": "2025-07-11",
+   "aud": 13000,
+   "name": "HIGHLIGHT LIVE 2025 [RIDE OR DIE]"
+  },
+  {
+   "date": "2025-07-12",
+   "aud": 13000,
+   "name": "HIGHLIGHT LIVE 2025 [RIDE OR DIE]"
+  },
+  {
+   "date": "2025-07-13",
+   "aud": 13000,
+   "name": "HIGHLIGHT LIVE 2025 [RIDE OR DIE]"
+  },
+  {
+   "date": "2025-07-18",
+   "aud": 13000,
+   "name": "2025 MONSTA X CONNECT X"
+  },
+  {
+   "date": "2025-07-19",
+   "aud": 13000,
+   "name": "2025 MONSTA X CONNECT X"
+  },
+  {
+   "date": "2025-07-20",
+   "aud": 13000,
+   "name": "2025 MONSTA X CONNECT X"
+  },
+  {
+   "date": "2025-07-25",
+   "aud": 12218,
+   "name": "BOYNEXTDOOR TOUR [KNOCK ON Vol.1] FINAL"
+  },
+  {
+   "date": "2025-07-26",
+   "aud": 12218,
+   "name": "BOYNEXTDOOR TOUR [KNOCK ON Vol.1] FINAL, 2025 WINNER CONCERT ［IN OUR CIRCLE］"
+  },
+  {
+   "date": "2025-07-27",
+   "aud": 12218,
+   "name": "BOYNEXTDOOR TOUR [KNOCK ON Vol.1] FINAL, 2025 WINNER CONCERT ［IN OUR CIRCLE］"
+  },
+  {
+   "date": "2025-08-02",
+   "aud": 22898,
+   "name": "그룹사운드 잔나비 앵콜 콘서트 <모든소년소녀들 2125>"
+  },
+  {
+   "date": "2025-08-03",
+   "aud": 26398,
+   "name": "2025 WayV Concert Tour [NO Way OUT] in SEOUL, 2025 ONEW WORLD TOUR [ONEW THE LIVE : PERCENT (%)] IN SEOUL"
+  },
+  {
+   "date": "2025-08-08",
+   "aud": 9000,
+   "name": "THE BOYZ〈THE BLAZE〉WORLD TOUR in SEOUL"
+  },
+  {
+   "date": "2025-08-09",
+   "aud": 14857,
+   "name": "THE BOYZ〈THE BLAZE〉WORLD TOUR in SEOUL"
+  },
+  {
+   "date": "2025-08-10",
+   "aud": 14857,
+   "name": "THE BOYZ〈THE BLAZE〉WORLD TOUR in SEOUL"
+  },
+  {
+   "date": "2025-08-15",
+   "aud": 9600,
+   "name": "2025 PLAVE Asia Tour ［DASH: Quantum Leap］ in Seoul"
+  },
+  {
+   "date": "2025-08-16",
+   "aud": 15400,
+   "name": "2025 TAEMIN FANMEETING [CLASS-MATE]"
+  },
+  {
+   "date": "2025-08-17",
+   "aud": 15400,
+   "name": "2025 TAEMIN FANMEETING [CLASS-MATE], 2025 NAM WOO HYUN CONCERT <식목일5 - 나무高 :TREE HIGH SCHOOL>"
+  },
+  {
+   "date": "2025-08-22",
+   "aud": 6000,
+   "name": "SUPER JUNIOR 20th Anniversary TOUR 〈SUPER SHOW 10〉 in SEOUL"
+  },
+  {
+   "date": "2025-08-23",
+   "aud": 6000,
+   "name": "SUPER JUNIOR 20th Anniversary TOUR 〈SUPER SHOW 10〉 in SEOUL"
+  },
+  {
+   "date": "2025-08-24",
+   "aud": 6000,
+   "name": "SUPER JUNIOR 20th Anniversary TOUR 〈SUPER SHOW 10〉 in SEOUL"
+  },
+  {
+   "date": "2025-08-29",
+   "aud": 9500,
+   "name": "2025 aespa LIVE TOUR - SYNK : aeXIS LINE"
+  },
+  {
+   "date": "2025-08-30",
+   "aud": 12200,
+   "name": "2025 aespa LIVE TOUR - SYNK : aeXIS LINE, 이승환 35주년 콘서트 HEAVEN [ ENCORE ] - 서울"
+  },
+  {
+   "date": "2025-08-31",
+   "aud": 12200,
+   "name": "2025 aespa LIVE TOUR - SYNK : aeXIS LINE, 이승환 35주년 콘서트 HEAVEN [ ENCORE ] - 서울"
+  },
+  {
+   "date": "2025-09-06",
+   "aud": 11334,
+   "name": "Someday Festival 2025 - week 1"
+  },
+  {
+   "date": "2025-09-07",
+   "aud": 5666,
+   "name": "Someday Festival 2025 - week 1"
+  },
+  {
+   "date": "2025-09-13",
+   "aud": 17396,
+   "name": "KB 조이올팍 페스티벌 2025"
+  },
+  {
+   "date": "2025-09-14",
+   "aud": 17396,
+   "name": "KB 조이올팍 페스티벌 2025"
+  },
+  {
+   "date": "2025-09-20",
+   "aud": 10000,
+   "name": "KB 조이올팍 페스티벌 2025"
+  },
+  {
+   "date": "2025-09-21",
+   "aud": 10000,
+   "name": "KB 조이올팍 페스티벌 2025"
+  },
+  {
+   "date": "2025-09-26",
+   "aud": 4000,
+   "name": "2025 KEYLAND : Uncanny Valley"
+  },
+  {
+   "date": "2025-09-27",
+   "aud": 4000,
+   "name": "2025 KEYLAND : Uncanny Valley"
+  },
+  {
+   "date": "2025-09-28",
+   "aud": 4000,
+   "name": "2025 KEYLAND : Uncanny Valley"
+  },
+  {
+   "date": "2025-10-03",
+   "aud": 15167,
+   "name": "허용별 콘서트 : 보컬 전쟁 시즌2 The War of Vocalists II - 서울 앵콜"
+  },
+  {
+   "date": "2025-10-04",
+   "aud": 12566,
+   "name": "2025 QWER 1ST WORLDTOUR [ROCKATION]"
+  },
+  {
+   "date": "2025-10-05",
+   "aud": 12566,
+   "name": "2025 QWER 1ST WORLDTOUR [ROCKATION], 2025 ZEROBASEONE WORLD TOUR ［HERE ＆ NOW］ IN SEOUL"
+  },
+  {
+   "date": "2025-10-10",
+   "aud": 11427,
+   "name": "2025-26 TREASURE TOUR［PULSE ON］IN SEOUL"
+  },
+  {
+   "date": "2025-10-11",
+   "aud": 16246,
+   "name": "2025 쎄시봉 ［The Last］ 콘서트 - 서울"
+  },
+  {
+   "date": "2025-10-12",
+   "aud": 16246,
+   "name": "2025 쎄시봉 ［The Last］ 콘서트 - 서울"
+  },
+  {
+   "date": "2025-10-17",
+   "aud": 2833,
+   "name": "비보쇼 with Friends"
+  },
+  {
+   "date": "2025-10-18",
+   "aud": 17833,
+   "name": "그랜드 민트 페스티벌 2025"
+  },
+  {
+   "date": "2025-10-19",
+   "aud": 17834,
+   "name": "그랜드 민트 페스티벌 2025"
+  },
+  {
+   "date": "2025-10-25",
+   "aud": 2496,
+   "name": "NEXZ SPECIAL CONCERT〈ONE BEAT〉"
+  },
+  {
+   "date": "2025-10-26",
+   "aud": 2496,
+   "name": "NEXZ SPECIAL CONCERT〈ONE BEAT〉"
+  },
+  {
+   "date": "2025-10-31",
+   "aud": 11000,
+   "name": "IVE WORLD TOUR [SHOW WHAT I AM]"
+  },
+  {
+   "date": "2025-11-01",
+   "aud": 13450,
+   "name": "IVE WORLD TOUR [SHOW WHAT I AM], 2025 THE신승훈SHOW 〈SINCERELY 35〉"
+  },
+  {
+   "date": "2025-11-02",
+   "aud": 13450,
+   "name": "IVE WORLD TOUR [SHOW WHAT I AM]"
+  },
+  {
+   "date": "2025-11-08",
+   "aud": 10975,
+   "name": "뮤지컬 〈빨래〉 20주년 콘서트"
+  },
+  {
+   "date": "2025-11-09",
+   "aud": 11899,
+   "name": "뮤지컬 〈빨래〉 20주년 콘서트 , 2025 김동률 콘서트 산책 , 뮤지컬 〈빨래〉 20주년 콘서트"
+  },
+  {
+   "date": "2025-11-10",
+   "aud": 10049,
+   "name": "2025 김동률 콘서트 산책"
+  },
+  {
+   "date": "2025-11-13",
+   "aud": 10049,
+   "name": "2025 김동률 콘서트 산책"
+  },
+  {
+   "date": "2025-11-15",
+   "aud": 4091,
+   "name": "유다빈밴드 단독 콘서트 우리의 밤 - 커튼콜 , 박창근 장르 with Mr.아보카도 - 서울"
+  },
+  {
+   "date": "2025-11-16",
+   "aud": 14140,
+   "name": "2025 김동률 콘서트 산책 , 유다빈밴드 단독 콘서트 우리의 밤 - 커튼콜 , 박창근 장르 with Mr.아보카도 - 서울"
+  },
+  {
+   "date": "2025-11-23",
+   "aud": 12600,
+   "name": "2025 이승철 콘서트 <오케스트락3> 서울공연 , 임영웅 IM HERO TOUR 2025 - 서울"
+  },
+  {
+   "date": "2025-12-05",
+   "aud": 20004,
+   "name": "2025 god CONCERT < ICONIC BOX > - 서울, 2025 정승환의 안녕, 겨울"
+  },
+  {
+   "date": "2025-12-06",
+   "aud": 23004,
+   "name": "2025 god CONCERT < ICONIC BOX > - 서울, 2025 정승환의 안녕, 겨울, 2025 손태진 전국투어 콘서트 〈It‘s Son Time〉"
+  },
+  {
+   "date": "2025-12-07",
+   "aud": 23005,
+   "name": "2025 손태진 전국투어 콘서트 〈It‘s Son Time〉"
+  },
+  {
+   "date": "2025-12-12",
+   "aud": 2700,
+   "name": "2025-26 로이킴 LIVE TOUR ［ja, daumm］ - 서울"
+  },
+  {
+   "date": "2025-12-14",
+   "aud": 23500,
+   "name": "2025-26 로이킴 LIVE TOUR ［ja, daumm］ - 서울, 2025 박지현 팬콘서트 멤버쉽 MEMBERSHIP, 2025 이문세 ‘The Best’"
+  },
+  {
+   "date": "2025-12-19",
+   "aud": 20420,
+   "name": "2025 DAY6 Special Concert ‘The Present’, 2025 N.Flying LIVE ‘&CON4 ENCORE : Let’s Roll &4EVER, 2025 규현(KYUHYUN) Concert ‘The Classic’"
+  },
+  {
+   "date": "2025-12-20",
+   "aud": 20420,
+   "name": "2025 규현(KYUHYUN) Concert ‘The Classic’, 2025 N.Flying LIVE ‘&CON4 ENCORE : Let’s Roll &4EVER, 2025 DAY6 Special Concert ‘The Present’"
+  }
+ ],
+ "method": {
+  "unit": "혼잡도 '관측 1건'. 일수나 시간으로 가중하지 않았다",
+  "label": "만차/혼잡/원활은 기관이 원본 데이터에 직접 붙인 라벨이다. 다시 판정하지 않았다",
+  "window": "9~17시 관측만 썼다. 전체 669건 중 이 창에 579건",
+  "why": "저녁 관측은 집단별 비중이 크게 달라(작은 공연일일수록 저녁 비중이 높음) 통제하지 않으면 작은 공연의 만차율이 낮게 나온다",
+  "missing": "혼잡도·등록시각 결측 0건. 보간하지 않았다",
+  "zoneMin": "구역별 집계는 관측 10건 이상인 구역만",
+  "excess": "'평일 대비 초과'는 공연일 17시 이후 실제 출차량에서 같은 시각 평일 평균을 뺀 값의 합이다. 대기열 길이가 아니라 더 나간 차의 수다",
+  "cap": "'출차 처리율 상한'은 반복 관측된 상한값이지 설비의 물리적 최대치가 아니다. 정산·신호·진출입 동선이 함께 작용한 결과다"
+ },
+ "monthly": [
+  {
+   "month": "2025-01",
+   "shows": 12,
+   "big": 5
+  },
+  {
+   "month": "2025-02",
+   "shows": 12,
+   "big": 8
+  },
+  {
+   "month": "2025-03",
+   "shows": 14,
+   "big": 6
+  },
+  {
+   "month": "2025-04",
+   "shows": 9,
+   "big": 6
+  },
+  {
+   "month": "2025-05",
+   "shows": 15,
+   "big": 13
+  },
+  {
+   "month": "2025-06",
+   "shows": 11,
+   "big": 7
+  },
+  {
+   "month": "2025-07",
+   "shows": 12,
+   "big": 12
+  },
+  {
+   "month": "2025-08",
+   "shows": 14,
+   "big": 8
+  },
+  {
+   "month": "2025-09",
+   "shows": 9,
+   "big": 5
+  },
+  {
+   "month": "2025-10",
+   "shows": 12,
+   "big": 9
+  },
+  {
+   "month": "2025-11",
+   "shows": 9,
+   "big": 8
+  },
+  {
+   "month": "2025-12",
+   "shows": 7,
+   "big": 6
+  }
+ ],
+ "summary": {
+  "showDays2025": 136,
+  "bigDays2025": 93,
+  "audMedian": 12209,
+  "audMax": 26398,
+  "zoneGap": 49,
+  "noShowRate": 12,
+  "showRateLo": 41,
+  "showRateHi": 50
+ }
+}

@@ -1,0 +1,85 @@
+# -*- coding: utf-8 -*-
+"""원본 4종에서 핵심 숫자를 build_data.py 와 별개 코드로 다시 세어 대조한다.
+집계 단위를 섞지 않았는지 확인하는 것이 목적."""
+import csv, json, collections, datetime as dt, statistics, pathlib
+R = pathlib.Path(__file__).parent / "source-data"
+D = json.load(open(pathlib.Path(__file__).parent / "data/data.json", encoding="utf-8"))
+ok = fail = 0
+def chk(name, got, want, unit=""):
+    global ok, fail
+    good = got == want
+    ok, fail = ok + good, fail + (not good)
+    print(f"  {'✓' if good else '✗'} {name:<42} {got}{unit}" + ("" if good else f"   ≠ data.json {want}{unit}"))
+
+print("── 원본 파일 규모 (집계 단위가 다름에 주의) ────────────────")
+inout = list(csv.DictReader(open(R/"inout_202407.csv", encoding="cp949", errors="replace")))
+cong_all = list(csv.DictReader(open(R/"congestion.csv", encoding="cp949", errors="replace")))
+link = list(csv.DictReader(open(R/"link_2025_parsed.csv", encoding="utf-8")))
+evd  = list(csv.DictReader(open(R/"link_2025_eventdays.csv", encoding="utf-8")))
+print(f"  입출차      {len(inout):,} 행  = 차량 1대의 1회 주차 (2024-07 한 달)")
+print(f"  혼잡도      {len(cong_all):,} 행  = 구역 1곳의 1회 관측 (2025~2026)")
+print(f"    이 중 2025년 {sum(1 for r in cong_all if r['등록일'].startswith('2025')):,} 행")
+print(f"  연계 API    {len(link):,} 행  = 1시간 1칸 (2025 전체 8,760시간 중 응답분)")
+print(f"  공연일      {len(evd):,} 행  = 날짜 1일")
+print()
+
+print("── 화면에 나오는 숫자 대조 ─────────────────────────────────")
+# 공연일 / 1만+
+chk("2025 공연일 수", len(evd), D["summary"]["showDays2025"], "일")
+chk("관람객 1만 이상인 날", sum(1 for r in evd if int(r["aud"]) >= 10000), D["summary"]["bigDays2025"], "일")
+
+# 체류
+pair = [r for r in inout if (r["입차일시"] or "").strip() and (r["출차일시"] or "").strip()]
+st = []
+for r in pair:
+    d = (dt.datetime.strptime(r["출차일시"].strip(), "%Y-%m-%d %H:%M")
+         - dt.datetime.strptime(r["입차일시"].strip(), "%Y-%m-%d %H:%M")).total_seconds()/60
+    if 0 < d < 1440: st.append(d)
+chk("체류 중앙값", round(statistics.median(st)), D["stay"]["medianMin"], "분")
+chk("체류 표본", len(st), D["stay"]["n"], "건")
+print(f"    (입출차 {len(inout):,}행 중 입·출차 시각이 모두 있고 0<체류<24h 인 {len(st):,}행만. "
+      f"제외 {len(inout)-len(st):,}행)")
+
+# 혼잡도 구간 (09~17시)
+ev = {r["ts"]: int(r["aud"]) for r in evd}
+def lab(a):
+    return ("공연 없음" if a == 0 else "5천 명 미만" if a < 5000 else "5천~1만 명" if a < 10000
+            else "1만~1.5만 명" if a < 15000 else "1.5만 명 이상")
+day = collections.defaultdict(collections.Counter); dset = collections.defaultdict(set)
+for r in cong_all:
+    if not r["등록일"].startswith("2025"): continue
+    if not (9 <= int(r["등록시간"][:2]) < 17): continue
+    L = lab(ev.get(r["등록일"], 0)); day[L][r["혼잡도"]] += 1; dset[L].add(r["등록일"])
+for b in D["buckets"]:
+    c = day[b["label"]]; t = sum(c.values())
+    chk(f"'{b['label']}' 만차 비율", round(c["만차"]/t*100), b["fullRate"], "%")
+    chk(f"'{b['label']}' 관측/일수", f"{t}건 {len(dset[b['label']])}일", f"{b['n']}건 {b['days']}일")
+
+# 구역
+z = collections.defaultdict(collections.Counter)
+for r in cong_all:
+    if not r["등록일"].startswith("2025"): continue
+    if ev.get(r["등록일"], 0) >= 10000 and 9 <= int(r["등록시간"][:2]) < 17:
+        z[r["주차구역"]][r["혼잡도"]] += 1
+zz = sorted(((k, round(c["만차"]/sum(c.values())*100), sum(c.values()))
+             for k, c in z.items() if sum(c.values()) >= 10), key=lambda x: -x[1])
+chk("구역 최고 만차", f"{zz[0][0]} {zz[0][1]}%", f"{D['zones'][0]['zone']} {D['zones'][0]['fullRate']}%")
+chk("구역 최저 만차", f"{zz[-1][0]} {zz[-1][1]}%", f"{D['zones'][-1]['zone']} {D['zones'][-1]['fullRate']}%")
+chk("구역 격차", zz[0][1]-zz[-1][1], D["summary"]["zoneGap"], "%p")
+
+# 출차 상한
+o5 = collections.Counter()
+for r in inout:
+    o = (r["출차일시"] or "").strip()
+    if o:
+        t = dt.datetime.strptime(o, "%Y-%m-%d %H:%M"); o5[t.replace(minute=t.minute//5*5)] += 1
+best = []
+for d in ["2024-07-12","2024-07-13","2024-07-14","2024-07-20","2024-07-21","2024-07-27","2024-07-28"]:
+    v = [c for t, c in sorted(o5.items()) if t.strftime("%Y-%m-%d") == d]
+    best.append((round(max(sum(v[i:i+6])/6 for i in range(len(v)-5))/5, 1), d))
+best.sort(reverse=True)
+chk("출차 처리율 상한 (30분 지속)", best[0][0], D["exit"]["observedCapPerMin"], " 대/분")
+print(f"    1위 {best[0][1]} {best[0][0]}/분 · 2위 {best[1][1]} {best[1][0]}/분 — 두 날이 독립적으로 같은 수준")
+
+print(f"\n{'─'*60}\n  통과 {ok} / 불일치 {fail}")
+raise SystemExit(1 if fail else 0)

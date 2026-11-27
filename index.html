@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>올림픽파킹 인사이트</title>
+<meta name="description" content="올림픽공원 공연일의 주차 편중과 출차 병목을 한국체육산업개발 공개데이터로 분석해, 집을 나서기 전에 결정하도록 돕습니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f8f8f8; --surface:#eeeeee; --ink:#0a0a0a; --muted:#454545;
+  --accent:#1f6b3a; --accent-ink:#ffffff;
+  --free:#c3edce;   /* 여유 */
+  --full:#f8c7c9;   /* 만차 */
+  --white:#ffffff;
+  --shoulder:clamp(48px, 11vw, 190px);     /* 모티프의 어깨 반지름 */
+  --gut:clamp(16px, 4.5vw, 72px);
+  --step-small:clamp(1rem,.96rem + .18vw,1.0625rem);
+  --step-body:clamp(1.0625rem,1rem + .25vw,1.1875rem);
+  --step-lead:clamp(1.25rem,1.1rem + .7vw,1.625rem);
+  --step-head:clamp(2rem,1.3rem + 3.2vw,4rem);
+  --step-huge:clamp(3rem,8vw,8.5rem);
+  --step-display:clamp(2.4rem,6vw,4.8rem);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);word-break:keep-all;
+  font-family:"IBM Plex Sans KR",-apple-system,BlinkMacSystemFont,sans-serif;
+  font-size:var(--step-body);line-height:1.5;font-weight:400;
+  -webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.04em;line-height:.95;word-break:keep-all}
+h1{font-size:var(--step-huge)}
+h2{font-size:var(--step-head);line-height:1}
+h3{font-size:var(--step-lead);line-height:1.15;letter-spacing:-.02em}
+p{margin:0 0 .85em}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--gut)}
+.narrow{max-width:58ch}
+.lead{font-size:var(--step-lead);line-height:1.35;letter-spacing:-.015em}
+.small{font-size:var(--step-small);color:var(--muted);line-height:1.55}
+.tnum{font-variant-numeric:tabular-nums}
+
+/* ── 모티프: 평평하게 잘린 물결 ─────────────────────── */
+.arch{border-radius:var(--shoulder) var(--shoulder) 0 0;overflow:hidden}
+
+/* ── 첫 화면 ──────────────────────────────────────── */
+.hero{padding:clamp(34px,5.5vw,78px) 0 0;position:relative;overflow:hidden}
+.hero h1{max-width:none}
+.hero .lead{margin-top:clamp(22px,2.8vw,34px);max-width:38ch;font-size:clamp(1.35rem,1.1rem + 1vw,2rem)}
+.cta{display:inline-block;margin-top:28px;background:var(--accent);color:var(--accent-ink);
+  text-decoration:none;font-weight:600;font-size:var(--step-body);
+  padding:16px 34px 18px;border-radius:28px 28px 0 0;line-height:1}
+.cta:hover{background:#17532c}
+.motifwrap{margin-top:clamp(30px,4vw,54px);padding:0 clamp(8px,2vw,28px)}
+.motif{position:relative;height:clamp(230px,30vw,400px);background:var(--free);
+  --shoulder:clamp(60px,16vw,300px)}
+.motif .mk{position:absolute;inset:auto 0 0 0;display:flex;align-items:flex-end;
+  justify-content:space-between;flex-wrap:wrap;
+  padding:0 clamp(24px,5vw,80px) clamp(22px,3vw,44px);gap:18px}
+.motif .mk b{font-size:clamp(3.2rem,11vw,9rem);font-weight:700;letter-spacing:-.055em;line-height:.8}
+.motif .mk span{font-size:var(--step-lead);max-width:26ch;padding-bottom:.7em;line-height:1.3}
+
+/* ── 공통 ─────────────────────────────────────────── */
+section{padding:clamp(72px,11vw,170px) 0}
+.field-free{background:var(--free)}
+.field-full{background:var(--full)}
+.field-ink{background:var(--ink);color:#f2f2f2}
+.field-ink .small,.field-ink .muted{color:#dcdcdc}
+.two{display:grid;gap:clamp(26px,4vw,64px);grid-template-columns:1fr}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:start}}
+.stack>*+*{margin-top:clamp(24px,3vw,44px)}
+
+/* ── 도구 ─────────────────────────────────────────── */
+.plate{background:var(--white);padding:clamp(22px,3.4vw,46px) clamp(20px,3vw,44px) clamp(28px,4vw,52px)}
+.pick{display:grid;gap:22px;grid-template-columns:1fr;margin-bottom:clamp(28px,3.4vw,44px)}
+@media(min-width:720px){.pick{grid-template-columns:1.5fr 1fr}}
+label{display:block;font-size:var(--step-small);font-weight:500;margin-bottom:9px;color:var(--muted)}
+select{width:100%;padding:13px 14px;border:1px solid #cfcfcf;border-radius:0;background:var(--bg);
+  color:var(--ink);font-family:inherit;font-size:var(--step-body)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.three{display:grid;gap:clamp(18px,2.4vw,30px);grid-template-columns:1fr}
+@media(min-width:800px){.three{grid-template-columns:repeat(3,1fr)}}
+.ansq{font-size:var(--step-lead);font-weight:600;letter-spacing:-.02em;margin:0 0 14px;line-height:1.15}
+.ansa{font-size:var(--step-head);font-weight:700;letter-spacing:-.045em;line-height:1}
+.ansa em{font-style:normal;font-size:.45em;font-weight:600;letter-spacing:-.02em}
+.verd{display:block;font-size:var(--step-small);font-weight:600;margin-top:10px}
+.zrow{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.zrow b{font-weight:600;font-size:var(--step-small);padding:7px 13px 8px;
+  border-radius:13px 13px 0 0;background:var(--free);line-height:1}
+.zrow b.x{background:var(--full)}
+.ansd{font-size:var(--step-small);color:var(--ink);margin-top:16px;line-height:1.55}
+.field-ink .ansd{color:#e4e4e4}
+
+/* ── 숫자 계단 ─────────────────────────────────────── */
+.steps{display:grid;gap:3px;grid-template-columns:1fr}
+@media(min-width:760px){.steps{grid-template-columns:repeat(4,1fr)}}
+.steps div{background:var(--white);padding:clamp(22px,2.6vw,34px) clamp(18px,2vw,26px)}
+@media(min-width:760px){
+  .steps div:nth-child(2){margin-top:26px}
+  .steps div:nth-child(3){margin-top:52px}
+  .steps div:nth-child(4){margin-top:78px}
+}
+.steps b{display:block;font-size:var(--step-head);font-weight:700;
+  letter-spacing:-.05em;line-height:.9}
+.steps b em{font-style:normal;font-size:.35em;font-weight:600;letter-spacing:-.01em}
+.steps span{display:block;font-size:var(--step-small);color:var(--ink);margin-top:14px;line-height:1.5}
+
+/* ── 표 ───────────────────────────────────────────── */
+table{width:100%;border-collapse:collapse;font-size:var(--step-small);
+  font-variant-numeric:tabular-nums}
+caption{text-align:left;font-size:var(--step-small);color:var(--ink);padding-bottom:14px}
+th,td{text-align:right;padding:11px 8px;border-bottom:1px solid rgba(10,10,10,.14)}
+th:first-child,td:first-child{text-align:left;font-variant-numeric:normal}
+thead th{font-weight:500;color:var(--ink)}
+tbody tr:last-child td{border-bottom:none}
+td b{font-weight:600}
+.meter{display:block;height:24px;background:rgba(10,10,10,.08)}
+.meter i{display:block;height:100%;background:var(--ink)}
+.meter i.hot{background:var(--full)}
+.field-ink .meter{background:rgba(255,255,255,.14)}
+.field-ink .meter i{background:var(--free)}
+.field-ink th,.field-ink td{border-bottom-color:rgba(255,255,255,.22)}
+.field-ink thead th,.field-ink caption{color:#f2f2f2}
+
+/* ── 큰 표식 ───────────────────────────────────────── */
+.marks{display:grid;gap:3px;grid-template-columns:1fr}
+@media(min-width:820px){.marks{grid-template-columns:1fr 1fr}}
+.mark{padding:clamp(26px,3.4vw,46px);min-height:clamp(180px,21vw,270px);
+  display:flex;flex-direction:column;justify-content:space-between}
+.mark b{font-size:var(--step-display);font-weight:700;letter-spacing:-.05em;line-height:.85}
+.mark span{font-size:var(--step-small);margin-top:18px;max-width:30ch}
+
+/* ── 목록 ─────────────────────────────────────────── */
+.menu{display:grid;gap:clamp(26px,3.4vw,52px);grid-template-columns:1fr}
+@media(min-width:800px){.menu{grid-template-columns:1fr 1fr}}
+.menu ul{list-style:none;margin:0;padding:0}
+.menu li{padding:18px 20px 18px 46px;position:relative;line-height:1.45;background:var(--surface)}
+.menu li+li{margin-top:3px}
+.menu li::before{content:"";position:absolute;left:20px;top:25px;width:17px;height:10px;
+  background:var(--accent);border-radius:5px 5px 0 0}
+.menu li b{font-weight:600}
+
+details{margin-top:clamp(26px,3vw,40px)}
+summary{cursor:pointer;font-weight:600;font-size:var(--step-body);padding:14px 0}
+figure{margin:0}
+svg{display:block;width:100%;height:auto}
+figcaption{font-size:var(--step-small);color:var(--ink);margin-top:18px;max-width:58ch}
+.field-ink figcaption{color:#a9a9a9}
+
+/* ── 맺음 ─────────────────────────────────────────── */
+footer{background:var(--ink);color:#f2f2f2;padding:clamp(60px,8vw,110px) 0 clamp(36px,4vw,56px)}
+footer .big{font-size:var(--step-huge);font-weight:700;letter-spacing:-.055em;line-height:.88;
+  margin:0 0 clamp(30px,4vw,52px)}
+footer .cols{display:grid;gap:26px;grid-template-columns:1fr}
+@media(min-width:760px){footer .cols{grid-template-columns:1.3fr 1fr 1fr}}
+footer p{color:#dedede;font-size:var(--step-small);line-height:1.6}
+footer b{color:#f2f2f2;font-weight:500}
+
+/* 움직임 */
+@media (prefers-reduced-motion: no-preference){
+  .rise{opacity:0;transform:translateY(26px);
+    transition:opacity .62s cubic-bezier(.2,.6,.2,1),transform .62s cubic-bezier(.2,.6,.2,1)}
+  .rise.in{opacity:1;transform:none}
+  .motif{transition:transform .9s cubic-bezier(.2,.6,.2,1)}
+  .cta{transition:background .18s ease,transform .18s ease}
+  .cta:active{transform:translateY(2px)}
+  .zrow b{transition:transform .18s ease}
+  .zrow b:hover{transform:translateY(-3px)}
+  .steps div{transition:transform .3s ease}
+  .steps div:hover{transform:translateY(-5px)}
+  summary{transition:opacity .18s ease}
+  summary:hover{opacity:.6}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>주차장은<br>한쪽만 찹니다</h1>
+    <p class="lead">올림픽공원 공연일의 주차 편중과 출차 병목을 공개데이터로 분석해,
+      집을 나서기 전에 결정하도록 돕습니다.</p>
+    <a class="cta" href="#tool">내 공연일 확인하기</a>
+  </div>
+  <div class="motifwrap">
+    <div class="motif arch" id="motif">
+      <div class="mk">
+        <b class="tnum" id="mkGap">49%p</b>
+        <span>같은 날, 같은 시각에 재도 구역마다 만차 비율이 이만큼 벌어집니다.</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap two">
+    <div>
+      <h2>도착하면<br>이미 늦습니다</h2>
+    </div>
+    <div class="narrow">
+      <p>올림픽공원에서 공연이 열리는 날은 2025년 기준 <b id="sd">136</b>일, 사흘에 하루꼴입니다.
+        그날 주차장이 어떻게 되는지는 도착해야 알 수 있고, 도착하면 이미 늦습니다.</p>
+      <p>실시간 잔여 면수는 공개돼 있지 않습니다. 대신 지난 기록은 남아 있습니다.
+        이 서비스는 그 기록으로 <b>앞으로 열릴 공연일의 주차 위험을 미리 추정</b>합니다.
+        지금 몇 자리 비었는지를 보여주는 것이 아니라, 차를 가져갈지·어디에 댈지·언제 나올지를
+        미리 정하게 하는 쪽입니다.</p>
+      <p class="small">쓴 자료는 한국체육산업개발이 공공데이터포털에 개방한 네 종입니다.
+        화면의 모든 숫자는 원본에서 그대로 다시 만들어집니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="field-free" id="tool">
+  <div class="wrap stack">
+    <h2>공연을 고르면 세 가지가 나옵니다</h2>
+    <div class="plate arch">
+      <div class="pick">
+        <div>
+          <label for="day">2025년 공연일</label>
+          <select id="day"></select>
+        </div>
+        <div>
+          <label for="aud">관람객 규모 <span class="tnum" id="audv"></span>명</label>
+          <input type="range" id="aud" min="0" max="27000" step="500">
+        </div>
+      </div>
+      <div class="three">
+        <div>
+          <h3 class="ansq">차를 가져갈까?</h3>
+          <div class="ansa tnum" id="a1">—</div>
+          <b class="verd" id="v1"></b>
+          <div class="ansd" id="d1"></div>
+        </div>
+        <div>
+          <h3 class="ansq">어디에 주차할까?</h3>
+          <div class="ansa" id="a2" style="font-size:clamp(1.2rem,2.2vw,1.6rem)">—</div>
+          <div class="zrow" id="z2"></div>
+          <div class="ansd" id="d2"></div>
+        </div>
+        <div>
+          <h3 class="ansq">언제 출발할까?</h3>
+          <div class="ansa tnum" id="a3">—</div>
+          <label for="cars" style="margin-top:14px">한꺼번에 나오는 차량 <span class="tnum" id="carsv"></span>대</label>
+          <input type="range" id="cars">
+          <div class="ansd" id="d3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap stack">
+    <h2>네 숫자</h2>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="field-ink">
+  <div class="wrap stack">
+    <h2>공연이 열리느냐가<br>가릅니다</h2>
+    <div class="narrow">
+      <p>2025년 공연 관람객수와 같은 날 주차장 혼잡도 기록을 날짜로 붙였습니다.
+        혼잡도 관측은 낮에 몰려 있어, 두 집단을 같은 시간창(09~17시)으로 맞춘 뒤 셌습니다.</p>
+    </div>
+    <table>
+      <caption>09~17시 관측 기준 · 라벨은 기관이 원본에 붙인 것</caption>
+      <thead><tr><th>그날 관람객</th><th>일수</th><th>관측</th><th>만차 비율</th><th style="width:34%"></th></tr></thead>
+      <tbody id="t1"></tbody>
+    </table>
+    <div class="narrow">
+      <p>관측 시각을 통제한 결과, 관람객 규모보다 <b>공연 개최 여부에 따른 혼잡도 라벨 차이가 더 뚜렷하게</b>
+        나타났습니다. 공연 개최가 혼잡의 직접 원인이라고 단정한 것은 아닙니다.
+        행사·날씨·주말 여부가 함께 움직입니다.</p>
+      <p class="small">'5천 명 미만'과 '5천~1만 명'은 각각 7일분 관측이라 표본이 작습니다.</p>
+    </div>
+    <details>
+      <summary>시간창을 맞추지 않으면 어떻게 달라지나</summary>
+      <div class="narrow" style="margin:14px 0 20px">
+        <p class="small">저녁 관측에는 만차가 거의 없는데, 작은 공연일일수록 저녁 관측 비중이 높습니다.
+          통제하지 않고 세면 작은 공연의 만차 비율이 실제보다 낮게 나옵니다.
+          처음 분석에서 '관람객 1만 명이 분기점'이라고 읽었던 것이 이 편향 때문이었습니다.</p>
+      </div>
+      <table>
+        <thead><tr><th>그날 관람객</th><th>통제 전</th><th>통제 후</th><th>차이</th></tr></thead>
+        <tbody id="t1b"></tbody>
+      </table>
+    </details>
+    <div class="narrow">
+      <p class="lead">가설을 세우고, 편향을 찾고, 결론을 바꾼 기록입니다.
+        지우지 않고 남겨 둡니다.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap stack">
+    <h2>구역마다 두 배 넘게 다릅니다</h2>
+    <div class="narrow">
+      <p>관람객이 많은 날이라고 모든 구역이 같이 차지는 않습니다.
+        같은 날 같은 시간대에 재도, 가장 먼저 차는 구역과 끝까지 자리가 남는 구역이 뚜렷하게 갈립니다.</p>
+    </div>
+    <div class="marks" id="zoneMarks"></div>
+    <table>
+      <caption>관람객 1만 명 이상인 날의 09~17시 관측만 · 관측 10건 이상인 구역만</caption>
+      <thead><tr><th>구역</th><th>관측</th><th>만차 비율</th><th style="width:46%"></th></tr></thead>
+      <tbody id="t2"></tbody>
+    </table>
+    <div class="narrow">
+      <p>빈 쪽이 남아 있으니 <b>분산을 유도할 여지</b>가 있습니다.
+        다만 이 서비스로 실제 분산이 일어나는지는 아직 검증되지 않았습니다.</p>
+      <p>그리고 만차 비율이 낮다고 그 구역이 최선은 아닙니다.
+        공연장까지의 거리, 구역별 실제 주차 면수, 그날의 운영 여부는 공개 데이터에 없습니다.
+        이 순위는 <b>'상대적으로 덜 찼던 곳'</b>이지 '가장 좋은 자리'가 아닙니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="field-full">
+  <div class="wrap stack">
+    <h2>출차는 분당 25대에서<br>더 오르지 않습니다</h2>
+    <div class="narrow">
+      <p>2024년 7월 분단위 입출차 21만 건에서 공연일 밤 출차를 그렸습니다.
+        서로 다른 두 날이 30분 동안 거의 같은 값에 붙습니다.</p>
+      <p><b>반복 관측된 출차 처리율 상한은 약 25대/분</b>으로, 공연 종료 후 출차 병목을 추정하는
+        실측 기반 지표로 씁니다. 설비의 물리적 최대치를 잰 것은 아닙니다.
+        정산·신호·진출입 동선이 함께 작용한 결과입니다.</p>
+    </div>
+    <figure>
+      <div id="chart"></div>
+      <figcaption id="capdesc"></figcaption>
+    </figure>
+    <table>
+      <caption>공연일마다의 퇴장 물결</caption>
+      <thead><tr><th>공연일</th><th>최대</th><th>상한 근처</th><th>구간</th><th>평일 대비 초과 출차</th></tr></thead>
+      <tbody id="t3"></tbody>
+    </table>
+    <div class="narrow">
+      <p class="small">'평일 대비 초과 출차'는 공연일 17시 이후 실제 출차량에서 같은 시각 평일 평균을 뺀 값의 합입니다.
+        대기열 길이가 아니라 더 나간 차의 수입니다.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap stack">
+    <h2>세는 방법과<br>더 열렸으면 하는 자료</h2>
+    <div class="menu">
+      <div>
+        <h3>세는 방법</h3>
+        <ul id="method"></ul>
+      </div>
+      <div>
+        <h3>추가 개방 제안</h3>
+        <ul>
+          <li>분단위 입출차를 <b>2024년 7월 외의 기간</b>까지. 지금은 한 달뿐이라 계절·요일 비교가 안 됩니다</li>
+          <li>입출차 기록에 <b>게이트 구분</b>. 어느 출구가 막히는지 알면 바로 손쓸 수 있습니다</li>
+          <li>혼잡도를 라벨 대신 <b>구역별 잔여 면수</b>로. 지금은 '만차'가 몇 대 부족인지 모릅니다</li>
+          <li>연계 정보에 설명대로 <b>차량 대수와 날씨</b>를 실제로 포함</li>
+          <li>구역별 <b>주차 면수와 공연장까지의 거리</b>. 추천의 근거가 한 겹 더 생깁니다</li>
+        </ul>
+      </div>
+    </div>
+    <div class="narrow">
+      <p class="small">연계 정보를 실제로 받아 보면 차량 대수와 날씨가 들어 있지 않습니다. 공연명과 관람객수뿐입니다.
+        분단위 입출차는 2024년 7월분만, 관람객수는 2025년분만 있어 두 자료를 날짜로 이을 수 없습니다.
+        그래서 2024년 7월은 무슨 일이 벌어지나, 2025년은 얼마나 자주·크게 일어나나로 따로 씁니다.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="big">올림픽파킹<br>인사이트</p>
+    <div class="cols">
+      <p><b>쓴 자료</b><br><span id="srcs"></span></p>
+      <p><b>재현</b><br>원본 네 종에서 <b>build_data.py</b> 한 번으로 화면 데이터가 다시 만들어집니다.
+        <b>verify.py</b>가 별도 코드로 같은 숫자를 다시 세어 대조합니다.</p>
+      <p><b>성격</b><br>한국체육산업개발 개방 공공데이터로 만든 비영리 활용사례입니다.
+        실시간 정보가 아니며 과거 관측에 근거한 추정입니다.<br><span id="built"></span></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const N = n => n.toLocaleString('ko-KR');
+let D;
+fetch('data/data.json').then(r=>r.json()).then(d=>{D=d;boot()});
+
+function boot(){
+  const s=D.summary, ex=D.exit;
+  document.getElementById('mkGap').textContent = s.zoneGap+'%p';
+  document.getElementById('sd').textContent = s.showDays2025;
+
+  document.getElementById('steps').innerHTML = [
+    [ex.observedCapPerMin,'대/분','반복 관측된 출차 처리율 상한. 30분 지속 측정값입니다'],
+    [s.zoneGap,'%p','같은 날 가장 붐빈 구역과 가장 여유로운 구역의 만차 비율 차이'],
+    [s.showDays2025,'일','2025년 공연일. 1년의 '+Math.round(s.showDays2025/365*100)+'%, 사흘에 하루꼴입니다'],
+    [D.stay.medianMin,'분','주차 체류시간 중앙값. '+N(D.stay.n)+'건 기준입니다']
+  ].map(([n,u,l])=>`<div><b class="tnum">${n}<em>${u}</em></b><span>${l}</span></div>`).join('');
+
+  const sel=document.getElementById('day');
+  sel.innerHTML = D.days.map((x,i)=>
+    `<option value="${i}">${x.date} · ${N(x.aud)}명 · ${x.name.slice(0,30)}</option>`).join('');
+  const mid=D.days.findIndex(x=>x.aud>=s.audMedian); sel.value = mid<0?0:mid;
+  sel.onchange = ()=>setAud(D.days[+sel.value].aud);
+  document.getElementById('aud').oninput = e=>render(+e.target.value);
+
+  const cars=document.getElementById('cars'), ex2=D.waves.map(w=>w.excess);
+  cars.min=Math.min(...ex2); cars.max=Math.max(...ex2); cars.step=25;
+  cars.value=[...ex2].sort((a,b)=>a-b)[Math.floor(ex2.length/2)];
+  cars.oninput = exitCard;
+  setAud(D.days[+sel.value].aud);
+
+  document.getElementById('t1').innerHTML = D.buckets.map(b=>`<tr>
+    <td>${b.label}</td><td>${b.days}</td><td>${b.n}</td><td><b>${b.fullRate}%</b></td>
+    <td><span class="meter"><i style="width:${b.fullRate*2}%"></i></span></td></tr>`).join('');
+  const all=Object.fromEntries(D.bucketsAll.map(b=>[b.label,b.fullRate]));
+  document.getElementById('t1b').innerHTML = D.buckets.map(b=>{
+    const d=b.fullRate-all[b.label];
+    return `<tr><td>${b.label}</td><td>${all[b.label]}%</td><td><b>${b.fullRate}%</b></td>
+      <td>${d>0?'+':''}${d}%p</td></tr>`;}).join('');
+
+  const hi=D.zones[0], lo=D.zones[D.zones.length-1];
+  document.getElementById('zoneMarks').innerHTML =
+    `<div class="mark field-full"><b>${hi.zone}</b><span>관람객 1만 명 이상인 날 만차 비율
+      <b>${hi.fullRate}%</b>. 가장 먼저 차는 구역입니다. 관측 ${hi.n}건.</span></div>
+     <div class="mark field-free"><b>${lo.zone}</b><span>같은 날 같은 시간대 만차 비율
+      <b>${lo.fullRate}%</b>. 가장 늦게까지 자리가 남았던 구역입니다. 관측 ${lo.n}건.</span></div>`;
+  document.getElementById('t2').innerHTML = D.zones.map(z=>`<tr>
+    <td>${z.zone}</td><td>${z.n}</td><td><b>${z.fullRate}%</b></td>
+    <td><span class="meter"><i class="${z.fullRate>=50?'hot':''}" style="width:${z.fullRate}%"></i></span></td>
+    </tr>`).join('');
+
+  document.getElementById('chart').innerHTML = chart(ex.peakCurves, ex.observedCapPerMin);
+  const p=ex.plateau;
+  document.getElementById('capdesc').textContent =
+    `굵은 선은 15분 이동평균, 옅은 선은 5분 단위 원시값입니다. 점선은 30분 지속 최대치 ${ex.observedCapPerMin}대/분. `
+   +`${p[0].date}는 ${p[0].perMin}대/분, ${p[1].date}는 ${p[1].perMin}대/분으로 같은 수준에 붙었습니다.`;
+  document.getElementById('t3').innerHTML = D.waves.map(w=>`<tr>
+    <td>${w.date} (${w.dow})</td><td>${w.maxPerMin}대/분</td>
+    <td>${w.minutesAtCap?w.minutesAtCap+'분':'—'}</td>
+    <td>${w.from==='-'?'—':w.from+'~'+w.to}</td><td>+${N(w.excess)}대</td></tr>`).join('');
+
+  const ML={unit:'집계 단위',label:'만차 판정',window:'쓴 시간창',why:'왜 통제했나',
+            missing:'결측치',zoneMin:'구역 기준',excess:"'초과 출차'의 뜻",cap:"'처리율 상한'의 뜻"};
+  document.getElementById('method').innerHTML = Object.keys(ML).filter(k=>D.method[k])
+    .map(k=>`<li><b>${ML[k]}</b>. ${D.method[k]}</li>`).join('');
+  document.getElementById('srcs').innerHTML = D.meta.sources
+    .map(x=>`${x.name} (${x.period}, ${x.rows}건)`).join('<br>');
+  document.getElementById('built').textContent = '데이터 기준 '+D.meta.built;
+}
+
+function setAud(a){ document.getElementById('aud').value=a; render(a); }
+function bucketOf(a){
+  if(a<=0) return D.buckets[0];
+  return D.buckets[Math.min(a<5000?1:a<10000?2:a<15000?3:4, D.buckets.length-1)];
+}
+
+function render(a){
+  document.getElementById('audv').textContent = N(a);
+  const b=bucketOf(a);
+  document.getElementById('a1').innerHTML = `만차 ${b.fullRate}<em>%</em>`;
+  document.getElementById('v1').textContent =
+    b.fullRate>=45 ? '지하철을 권합니다' : b.fullRate>=35 ? '여유 구역을 노리면 가능합니다' : '차로 가도 됩니다';
+  document.getElementById('d1').innerHTML =
+    `${b.label} 구간 · ${b.days}일 ${b.n}건 관측 중 만차 ${b.full} · 혼잡 ${b.busy} · 원활 ${b.free}<br>
+     같은 조건의 과거 관측 중 '만차' 라벨이 차지한 비율입니다. 그날 만차가 될 확률이 아닙니다.`;
+
+  const z=[...D.zones].sort((x,y)=>x.fullRate-y.fullRate);
+  document.getElementById('a2').textContent = z.slice(0,3).map(x=>x.zone).join(' · ')+' 먼저';
+  document.getElementById('z2').innerHTML =
+    z.slice(0,3).map(x=>`<b>${x.zone} ${x.fullRate}%</b>`).join('')
+  + z.slice(-2).map(x=>`<b class="x">${x.zone} ${x.fullRate}%</b>`).join('');
+  document.getElementById('d2').textContent = a>=10000
+    ? '관람객 1만 명 이상인 날의 구역별 만차 비율 순입니다. 거리·면수·운영 여부는 공개 자료에 없습니다.'
+    : '구역 순위는 관람객 1만 명 이상인 날 기준이라, 이보다 작은 공연에는 참고용입니다.';
+  exitCard();
+}
+
+function exitCard(){
+  const cap=D.exit.observedCapPerMin, n=+document.getElementById('cars').value;
+  const mins=Math.round(n/cap);
+  document.getElementById('carsv').textContent=N(n);
+  document.getElementById('a3').innerHTML = `${mins}<em>분</em>`;
+  const lo=Math.min(...D.waves.map(x=>x.excess)), hi=Math.max(...D.waves.map(x=>x.excess));
+  document.getElementById('d3').innerHTML =
+    `${N(n)}대가 다 빠지는 데 걸리는 시간입니다. 2024년 7월 공연일에 평일 같은 시각보다 실제로 더 나간 차가
+     ${N(lo)}~${N(hi)}대였습니다. 20분 늦게 나오면 이 줄을 피합니다.<br>
+     관람객수를 차량 수로 바꾸는 계수는 공개 데이터에 없어 직접 넣습니다.`;
+}
+
+function chart(curves, cap){
+  const W=900,H=330,P={t:26,r:18,b:36,l:52};
+  const keys=Object.keys(curves).sort();
+  const times=[...new Set(keys.flatMap(k=>Object.keys(curves[k])))].sort();
+  const raw=c=>times.map(t=>c[t]==null?null:c[t]/5);
+  const smooth=c=>times.map((t,i)=>{
+    const w=[-1,0,1].map(o=>c[times[i+o]]).filter(v=>v!=null);
+    return w.length? w.reduce((a,b)=>a+b,0)/w.length/5 : null;});
+  const series=keys.map(k=>({name:k,v:smooth(curves[k]),r:raw(curves[k])}));
+  const x=i=>P.l+i*(W-P.l-P.r)/(times.length-1);
+  const maxV=Math.max(cap*1.3,...series.flatMap(s=>s.v.filter(v=>v!=null)));
+  const y=v=>P.t+(1-v/maxV)*(H-P.t-P.b);
+  const col=['#0a0a0a','#1f6b3a'];
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="공연일 밤 출차량이 분당 ${cap}대 수준에서 평평해지는 곡선">`;
+  for(let g=1;g<=4;g++){const v=maxV*g/4;
+    s+=`<text x="${P.l-10}" y="${y(v)+5}" text-anchor="end" font-size="13" fill="#5a5a5a">${v.toFixed(0)}</text>`;}
+  s+=`<rect x="${P.l}" y="${y(maxV)}" width="${W-P.l-P.r}" height="${y(cap)-y(maxV)}" fill="rgba(10,10,10,.07)"/>`
+   + `<text x="${W-P.r}" y="${y(cap)-11}" text-anchor="end" font-size="14" font-weight="600" fill="#0a0a0a">출차 처리율 상한 ${cap} 대/분</text>`;
+  times.forEach((t,i)=>{ if(t.endsWith(':00'))
+    s+=`<text x="${x(i)}" y="${H-P.b+20}" text-anchor="middle" font-size="13" fill="#5a5a5a">${t}</text>`;});
+  series.forEach((ser,ki)=>{
+    const rp=ser.r.map((v,i)=>v==null?null:[x(i),y(v)]).filter(Boolean);
+    s+=`<path d="${rp.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')}" fill="none" stroke="${col[ki]}" stroke-width="1" opacity=".25"/>`;
+    const pts=ser.v.map((v,i)=>v==null?null:[x(i),y(v)]).filter(Boolean);
+    s+=`<path d="${pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')}" fill="none" stroke="${col[ki]}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>`;
+    let bi=0; ser.v.forEach((v,i)=>{ if(v!=null && v>(ser.v[bi]??0)) bi=i; });
+    s+=`<text x="${x(bi)}" y="${y(ser.v[bi])-14-ki*20}" text-anchor="middle" font-size="14" font-weight="600" fill="${col[ki]}">${ser.name}</text>`;
+  });
+  return s+'</svg>';
+}
+
+// 들어올 때 올라오기 — 스크립트가 죽어도 내용은 그대로 보인다
+(function(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const mark = () => {
+    document.querySelectorAll('section > .wrap > *, header .wrap > *, footer .cols > p, .steps > div, .marks > div')
+      .forEach(el => el.classList.add('rise'));
+    const io = new IntersectionObserver((es,o)=>{
+      es.forEach(e=>{ if(e.isIntersecting){
+        const sibs=[...e.target.parentElement.children].filter(x=>x.classList.contains('rise'));
+        e.target.style.transitionDelay = Math.min(sibs.indexOf(e.target),5)*75 + 'ms';
+        e.target.classList.add('in'); o.unobserve(e.target);
+      }});
+    }, {rootMargin:'0px 0px -8% 0px', threshold:.08});
+    document.querySelectorAll('.rise').forEach(el=>io.observe(el));
+  };
+  requestAnimationFrame(mark);
+  // 모티프는 스크롤에 따라 아주 조금 밀린다
+  const m=document.getElementById('motif');
+  if(m) addEventListener('scroll',()=>{
+    const r=m.getBoundingClientRect();
+    if(r.bottom>0 && r.top<innerHeight)
+      m.style.transform='translateY('+(-Math.max(0,(innerHeight-r.top))*0.035).toFixed(1)+'px)';
+  },{passive:true});
+})();
+</script>
+</body>
+</html>
