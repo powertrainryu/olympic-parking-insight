@@ -10,11 +10,15 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f8f8f8; --surface:#eeeeee; --ink:#0a0a0a; --muted:#454545;
-  --accent:#1f6b3a; --accent-ink:#ffffff;
-  --free:#c3edce;   /* 여유 */
-  --full:#f8c7c9;   /* 만차 */
-  --white:#ffffff;
+  --bg:#eceeed;        /* 차가운 회백 */
+  --surface:#dde1e0;
+  --ink:#14171a;
+  --muted:#474c4f;
+  --free:#0f5047;      /* 여유 — 짙은 청록 */
+  --full:#8e1d28;      /* 만차 — 짙은 적색 */
+  --on:#f4f6f5;        /* 색면 위 글자 */
+  --accent:#0f5047; --accent-ink:#f4f6f5;
+  --white:#f7f9f8;
   --shoulder:clamp(48px, 11vw, 190px);     /* 모티프의 어깨 반지름 */
   --gut:clamp(16px, 4.5vw, 72px);
   --step-small:clamp(1rem,.96rem + .18vw,1.0625rem);
@@ -52,7 +56,7 @@ a{color:inherit}
 .cta{display:inline-block;margin-top:28px;background:var(--accent);color:var(--accent-ink);
   text-decoration:none;font-weight:600;font-size:var(--step-body);
   padding:16px 34px 18px;border-radius:28px 28px 0 0;line-height:1}
-.cta:hover{background:#17532c}
+.cta:hover{background:#0a3a34}
 .motifwrap{margin-top:clamp(30px,4vw,54px);padding:0 clamp(8px,2vw,28px)}
 .motif{position:relative;height:clamp(230px,30vw,400px);background:var(--free);
   --shoulder:clamp(60px,16vw,300px)}
@@ -64,19 +68,27 @@ a{color:inherit}
 
 /* ── 공통 ─────────────────────────────────────────── */
 section{padding:clamp(72px,11vw,170px) 0}
-.field-free{background:var(--free)}
-.field-full{background:var(--full)}
-.field-ink{background:var(--ink);color:#f2f2f2}
-.field-ink .small,.field-ink .muted{color:#dcdcdc}
+.field-free{background:var(--free);color:var(--on)}
+.field-full{background:var(--full);color:var(--on)}
+.field-ink{background:var(--ink);color:var(--on)}
+.field-free .small,.field-full .small,.field-ink .small,
+.field-free .muted,.field-full .muted,.field-ink .muted{color:rgba(244,246,245,.82)}
+.field-free th,.field-free td,.field-full th,.field-full td{border-bottom-color:rgba(244,246,245,.26)}
+.field-free thead th,.field-full thead th,.field-free caption,.field-full caption{color:var(--on)}
+.field-free .meter,.field-full .meter{background:rgba(244,246,245,.18)}
+.field-free .meter i,.field-full .meter i{background:var(--on)}
+.field-free figcaption,.field-full figcaption{color:rgba(244,246,245,.82)}
+.field-free summary,.field-full summary{color:var(--on)}
 .two{display:grid;gap:clamp(26px,4vw,64px);grid-template-columns:1fr}
 @media(min-width:860px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:start}}
 .stack>*+*{margin-top:clamp(24px,3vw,44px)}
 
 /* ── 도구 ─────────────────────────────────────────── */
-.plate{background:var(--white);padding:clamp(22px,3.4vw,46px) clamp(20px,3vw,44px) clamp(28px,4vw,52px)}
+.plate{background:var(--bg);color:var(--ink);padding:clamp(22px,3.4vw,46px) clamp(20px,3vw,44px) clamp(28px,4vw,52px)}
 .pick{display:grid;gap:22px;grid-template-columns:1fr;margin-bottom:clamp(28px,3.4vw,44px)}
 @media(min-width:720px){.pick{grid-template-columns:1.5fr 1fr}}
 label{display:block;font-size:var(--step-small);font-weight:500;margin-bottom:9px;color:var(--muted)}
+.plate label{color:var(--muted)}
 select{width:100%;padding:13px 14px;border:1px solid #cfcfcf;border-radius:0;background:var(--bg);
   color:var(--ink);font-family:inherit;font-size:var(--step-body)}
 input[type=range]{width:100%;accent-color:var(--accent)}
@@ -88,10 +100,10 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .verd{display:block;font-size:var(--step-small);font-weight:600;margin-top:10px}
 .zrow{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
 .zrow b{font-weight:600;font-size:var(--step-small);padding:7px 13px 8px;
-  border-radius:13px 13px 0 0;background:var(--free);line-height:1}
+  border-radius:13px 13px 0 0;background:var(--free);color:var(--on);line-height:1}
 .zrow b.x{background:var(--full)}
-.ansd{font-size:var(--step-small);color:var(--ink);margin-top:16px;line-height:1.55}
-.field-ink .ansd{color:#e4e4e4}
+.ansd{font-size:var(--step-small);color:var(--muted);margin-top:16px;line-height:1.55}
+
 
 /* ── 숫자 계단 ─────────────────────────────────────── */
 .steps{display:grid;gap:3px;grid-template-columns:1fr}
@@ -139,7 +151,7 @@ td b{font-weight:600}
 .menu li{padding:18px 20px 18px 46px;position:relative;line-height:1.45;background:var(--surface)}
 .menu li+li{margin-top:3px}
 .menu li::before{content:"";position:absolute;left:20px;top:25px;width:17px;height:10px;
-  background:var(--accent);border-radius:5px 5px 0 0}
+  background:var(--full);border-radius:5px 5px 0 0}
 .menu li b{font-weight:600}
 
 details{margin-top:clamp(26px,3vw,40px)}
@@ -504,14 +516,14 @@ function chart(curves, cap){
   const x=i=>P.l+i*(W-P.l-P.r)/(times.length-1);
   const maxV=Math.max(cap*1.3,...series.flatMap(s=>s.v.filter(v=>v!=null)));
   const y=v=>P.t+(1-v/maxV)*(H-P.t-P.b);
-  const col=['#0a0a0a','#1f6b3a'];
+  const col=['#f4f6f5','#86c9bb'];
   let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="공연일 밤 출차량이 분당 ${cap}대 수준에서 평평해지는 곡선">`;
   for(let g=1;g<=4;g++){const v=maxV*g/4;
-    s+=`<text x="${P.l-10}" y="${y(v)+5}" text-anchor="end" font-size="13" fill="#5a5a5a">${v.toFixed(0)}</text>`;}
-  s+=`<rect x="${P.l}" y="${y(maxV)}" width="${W-P.l-P.r}" height="${y(cap)-y(maxV)}" fill="rgba(10,10,10,.07)"/>`
-   + `<text x="${W-P.r}" y="${y(cap)-11}" text-anchor="end" font-size="14" font-weight="600" fill="#0a0a0a">출차 처리율 상한 ${cap} 대/분</text>`;
+    s+=`<text x="${P.l-10}" y="${y(v)+5}" text-anchor="end" font-size="13" fill="rgba(244,246,245,.75)">${v.toFixed(0)}</text>`;}
+  s+=`<rect x="${P.l}" y="${y(maxV)}" width="${W-P.l-P.r}" height="${y(cap)-y(maxV)}" fill="rgba(244,246,245,.14)"/>`
+   + `<text x="${W-P.r}" y="${y(cap)-11}" text-anchor="end" font-size="14" font-weight="600" fill="#f4f6f5">출차 처리율 상한 ${cap} 대/분</text>`;
   times.forEach((t,i)=>{ if(t.endsWith(':00'))
-    s+=`<text x="${x(i)}" y="${H-P.b+20}" text-anchor="middle" font-size="13" fill="#5a5a5a">${t}</text>`;});
+    s+=`<text x="${x(i)}" y="${H-P.b+20}" text-anchor="middle" font-size="13" fill="rgba(244,246,245,.75)">${t}</text>`;});
   series.forEach((ser,ki)=>{
     const rp=ser.r.map((v,i)=>v==null?null:[x(i),y(v)]).filter(Boolean);
     s+=`<path d="${rp.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')}" fill="none" stroke="${col[ki]}" stroke-width="1" opacity=".25"/>`;
