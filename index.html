@@ -454,7 +454,7 @@ function boot(){
 
   document.getElementById('t1').innerHTML = D.buckets.map(b=>`<tr>
     <td>${b.label}</td><td>${b.days}</td><td>${b.n}</td><td><b>${b.fullRate}%</b></td>
-    <td><span class="meter"><i style="width:${b.fullRate*2}%"></i></span></td></tr>`).join('');
+    <td><span class="meter"><i style="width:${b.fullRate}%"></i></span></td></tr>`).join('');
   const all=Object.fromEntries(D.bucketsAll.map(b=>[b.label,b.fullRate]));
   document.getElementById('t1b').innerHTML = D.buckets.map(b=>{
     const d=b.fullRate-all[b.label];
