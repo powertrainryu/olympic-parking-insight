@@ -34,9 +34,9 @@ body{margin:0;background:var(--bg);color:var(--ink);word-break:keep-all;
   font-family:"IBM Plex Sans KR",-apple-system,BlinkMacSystemFont,sans-serif;
   font-size:var(--step-body);line-height:1.5;font-weight:400;
   -webkit-font-smoothing:antialiased}
-h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.04em;line-height:.95;word-break:keep-all}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.04em;line-height:1.04;word-break:keep-all}
 h1{font-size:var(--step-huge)}
-h2{font-size:var(--step-head);line-height:1}
+h2{font-size:var(--step-head);line-height:1.08}
 h3{font-size:var(--step-lead);line-height:1.15;letter-spacing:-.02em}
 p{margin:0 0 .85em}
 a{color:inherit}
@@ -151,6 +151,7 @@ td b{font-weight:600}
   display:flex;flex-direction:column;justify-content:space-between}
 .mark b{font-size:var(--step-display);font-weight:700;letter-spacing:-.05em;line-height:.85}
 .mark span{font-size:var(--step-small);margin-top:18px;max-width:30ch}
+.mark span b{line-height:1.05;vertical-align:-.04em}
 
 /* ── 목록 ─────────────────────────────────────────── */
 .menu{display:grid;gap:clamp(26px,3.4vw,52px);grid-template-columns:1fr}
@@ -171,7 +172,7 @@ figcaption{font-size:var(--step-small);color:var(--ink);margin-top:18px;max-widt
 
 /* ── 맺음 ─────────────────────────────────────────── */
 footer{background:var(--ink);color:#f2f2f2;padding:clamp(60px,8vw,110px) 0 clamp(36px,4vw,56px)}
-footer .big{font-size:var(--step-huge);font-weight:700;letter-spacing:-.055em;line-height:.88;
+footer .big{font-size:var(--step-huge);font-weight:700;letter-spacing:-.055em;line-height:1.04;
   margin:0 0 clamp(30px,4vw,52px)}
 footer .cols{display:grid;gap:26px;grid-template-columns:1fr}
 @media(min-width:760px){footer .cols{grid-template-columns:1.3fr 1fr 1fr}}
