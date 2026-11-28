@@ -52,6 +52,32 @@ def raw5(d):
     return {t.strftime("%H:%M"): c for t, c in sorted(out5.items()) if t.strftime("%Y-%m-%d")==d and t.hour >= 17}
 peak_curves = {p["date"]: raw5(p["date"]) for p in plateau[:2]}
 
+# 출차 '파도' — 상한의 절반(분당 12.5대) 이상이 끊기지 않고 이어진 가장 긴 구간.
+# 몇 분 동안 몰리고, 몇 대가 나가고, 그 뒤엔 얼마나 한산해지는지를 관측에서 직접 센다.
+SURGE_THR = cap * 5 * 0.5          # 5분 칸 기준
+surge, surge_curves = [], {}
+for p in plateau[:2]:
+    d = p["date"]
+    b = sorted((t, c) for t, c in out5.items() if t.strftime("%Y-%m-%d") == d and t.hour >= 17)
+    runs, cur = [], []
+    for t, c in b:
+        if c >= SURGE_THR:
+            if cur and (t - cur[-1][0]).total_seconds() > 300: runs.append(cur); cur = []
+            cur.append((t, c))
+        elif cur:
+            runs.append(cur); cur = []
+    if cur: runs.append(cur)
+    run = max(runs, key=len)
+    st, en = run[0][0], run[-1][0] + dt.timedelta(minutes=5)
+    cars, mins = sum(c for _, c in run), len(run) * 5
+    after = [c for t, c in b if en <= t < en + dt.timedelta(minutes=30)]
+    surge.append({"date": d, "from": st.strftime("%H:%M"), "to": en.strftime("%H:%M"),
+                  "minutes": mins, "cars": cars, "perMin": round(cars / mins, 1),
+                  "afterPerMin": round(sum(after) / len(after) / 5, 1) if after else None})
+    surge_curves[d] = {str(int((t - st).total_seconds() // 60)): c for t, c in b
+                       if -20 <= (t - st).total_seconds() // 60 <= 70}
+surge.sort(key=lambda x: x["date"], reverse=True)
+
 
 # 공연일 퇴장 물결: 평일 같은 시각 평균을 기준선으로 초과분을 센다
 wd_base = collections.defaultdict(list)
@@ -170,11 +196,14 @@ data = {
       {"name":"주차 월별 이용현황","org":"한국체육산업개발","period":"2023~2025","rows":"72"}]},
   "exit": {"eventCurve": mean_curve(set(EVENT_2407), out15, 15),
            "weekdayCurve": mean_curve(weekday, out15, 15),
-           "observedCapPerMin": cap, "plateau": plateau, "peakCurves": peak_curves},
+           "observedCapPerMin": cap, "plateau": plateau, "peakCurves": peak_curves,
+           "surge": surge, "surgeCurves": surge_curves},
   "waves": waves,
   "stay": {"medianMin": round(statistics.median(stay)), "n": len(stay)},
   "buckets": buckets, "bucketsAll": bucketsAll, "hourMix": hourMix,
-  "zones": zones, "zoneSync": zoneSync, "capDays": capDays, "days": days,
+  "zones": zones, "zoneSync": zoneSync, "surge": "출차가 몰리는 구간은 상한의 절반(분당 12.5대) 이상이 끊기지 않고 이어진 "
+             "가장 긴 구간으로 정했다. 그 구간의 길이·대수·평균 속도와, 끝난 뒤 30분의 속도를 원본에서 직접 셌다",
+    "capDays": capDays, "days": days,
   "method": {
     "unit": "혼잡도 '관측 1건'. 일수나 시간으로 가중하지 않았다",
     "label": "만차/혼잡/원활은 기관이 원본 데이터에 직접 붙인 라벨이다. 다시 판정하지 않았다",

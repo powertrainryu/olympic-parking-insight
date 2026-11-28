@@ -99,5 +99,24 @@ chk("7월 공연일", len(best), D["capDays"]["eventDays"], "일")
 print(f"    1위 {best[0][1]} {best[0][0]}/분 · 2위 {best[1][1]} {best[1][0]}/분 — 연이은 이틀이라 서로 독립이라고 보지 않는다")
 print(f"    나머지 5일은 {', '.join(str(v) for v, _ in best[2:])} 대/분")
 
+# 출차 파도 — 상한 절반 이상이 끊기지 않고 이어진 가장 긴 구간을 따로 센다
+for g in D["exit"]["surge"]:
+    d = g["date"]
+    b = sorted((t, c) for t, c in o5.items() if t.strftime("%Y-%m-%d") == d and t.hour >= 17)
+    thr, runs, cur = D["exit"]["observedCapPerMin"] * 2.5, [], []
+    for t, c in b:
+        if c >= thr:
+            if cur and (t - cur[-1][0]).total_seconds() > 300: runs.append(cur); cur = []
+            cur.append((t, c))
+        elif cur:
+            runs.append(cur); cur = []
+    if cur: runs.append(cur)
+    run = max(runs, key=len)
+    chk(f"{d} 몰린 시간", len(run) * 5, g["minutes"], "분")
+    chk(f"{d} 그동안 나간 차", sum(c for _, c in run), g["cars"], "대")
+    chk(f"{d} 몰리기 시작", run[0][0].strftime("%H:%M"), g["from"])
+print("    파도가 끝난 뒤 30분은 " + " · ".join(f"{g['afterPerMin']}대/분" for g in D["exit"]["surge"])
+      + f" — 상한 {D['exit']['observedCapPerMin']}대/분보다 한참 아래라 줄이 생기지 않는다")
+
 print(f"\n{'─'*60}\n  통과 {ok} / 불일치 {fail}")
 raise SystemExit(1 if fail else 0)

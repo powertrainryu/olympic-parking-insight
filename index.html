@@ -263,7 +263,7 @@ footer b{color:#f2f2f2;font-weight:500}
           <h3 class="ansq">언제 출발할까?</h3>
           <div class="waitgrid" id="a3"></div>
           <b class="verd" id="v3"></b>
-          <label for="cars" style="margin-top:14px">한꺼번에 나오는 차량 <span class="tnum" id="carsv"></span>대</label>
+          <label for="cars" style="margin-top:14px">한꺼번에 나오는 차량 <span class="tnum" id="carsv"></span>대<span id="drain"></span></label>
           <input type="range" id="cars">
           <div class="ansd" id="d3"></div>
         </div>
@@ -345,7 +345,8 @@ footer b{color:#f2f2f2;font-weight:500}
     <h2>출차는 분당 25대에서<br>더 오르지 않습니다</h2>
     <div class="narrow">
       <p>2024년 7월 분단위 입출차 21만 건에서 공연일 밤 출차를 그렸습니다.
-        공연일 이틀이 30분 동안 거의 같은 값에 붙습니다.</p>
+        두 밤은 봉우리 시각이 한 시간 달라, <b>출차가 몰리기 시작한 때를 0분으로 맞춰</b> 겹쳤습니다.
+        둘 다 같은 높이에서 평평해집니다.</p>
       <p><b>반복 관측된 출차 처리율 상한은 약 25대/분</b>으로, 공연 종료 후 출차 병목을 추정하는
         실측 기반 지표로 씁니다. 설비의 물리적 최대치를 잰 것은 아닙니다.
         정산·신호·진출입 동선이 함께 작용한 결과입니다.</p>
@@ -456,11 +457,13 @@ function boot(){
     <td><span class="meter"><i class="${z.fullRate>=50?'hot':''}" style="width:${z.fullRate}%"></i></span></td>
     </tr>`).join('');
 
-  document.getElementById('chart').innerHTML = chart(ex.peakCurves, ex.observedCapPerMin);
+  document.getElementById('chart').innerHTML = chart(ex.surgeCurves, ex.observedCapPerMin, ex.surge);
   const p=ex.plateau;
   document.getElementById('capdesc').textContent =
-    `굵은 선은 15분 이동평균, 옅은 선은 5분 단위 원시값입니다. 점선은 30분 지속 최대치 ${ex.observedCapPerMin}대/분. `
-   +`${p[0].date}는 ${p[0].perMin}대/분, ${p[1].date}는 ${p[1].perMin}대/분으로 같은 수준에 붙었습니다.`;
+    `가로축은 시계가 아니라 각 밤에 출차가 몰리기 시작한 때부터 흐른 시간입니다 `
+   +`(${ex.surge.map(g=>g.date+' '+g.from).join(', ')}). `
+   +`굵은 선은 15분 이동평균, 옅은 선은 5분 단위 원시값, 점선은 30분 지속 최대치 ${ex.observedCapPerMin}대/분입니다. `
+   +`점은 몰리는 구간이 끝난 지점으로, 그 뒤로는 ${ex.surge.map(g=>g.afterPerMin).join('·')}대/분까지 떨어집니다.`;
   document.getElementById('t3').innerHTML = D.waves.map(w=>`<tr>
     <td>${w.date} (${w.dow})</td><td>${w.maxPerMin}대/분</td>
     <td>${w.minutesAtCap?w.minutesAtCap+'분':'—'}</td>
@@ -468,7 +471,7 @@ function boot(){
 
   const ML={unit:'집계 단위',label:'만차 판정',window:'쓴 시간창',why:'왜 통제했나',
             missing:'결측치',congYear:'쓴 연도',zoneMin:'구역 기준',sync:'구역 격차는 짝비교가 아니다',
-            excess:"'초과 출차'의 뜻",cap:"'처리율 상한'의 뜻",capDays:'상한에 닿은 날'};
+            excess:"'초과 출차'의 뜻",cap:"'처리율 상한'의 뜻",capDays:'상한에 닿은 날',surge:'몰리는 구간을 어떻게 잘랐나'};
   document.getElementById('method').innerHTML = Object.keys(ML).filter(k=>D.method[k])
     .map(k=>`<li><b>${ML[k]}</b>. ${D.method[k]}</li>`).join('');
   const S=D.zoneSync;
@@ -512,55 +515,73 @@ function render(a){
 }
 
 function exitCard(){
-  const cap=D.exit.observedCapPerMin, n=+document.getElementById('cars').value;
-  const mins=Math.round(n/cap);
+  const E=D.exit, cap=E.observedCapPerMin, SG=E.surge,
+        n=+document.getElementById('cars').value, mins=Math.round(n/cap);
+  const lo=a=>Math.min(...SG.map(s=>s[a])), hi=a=>Math.max(...SG.map(s=>s[a]));
+  const rng=(a,d=0)=>{const x=lo(a),y=hi(a),f=v=>d?v.toFixed(d):Math.round(v);
+                       return f(x)===f(y)?f(x):`${f(x)}~${f(y)}`;};
   document.getElementById('carsv').textContent=N(n);
-  const rows=[0,20,40].filter(d=>d<mins).map(d=>({d, wait:mins-d}));
-  document.getElementById('a3').innerHTML = rows.map(r=>
-    `<span>${r.d===0?'공연 끝나고<br>바로 나서면':r.d+'분 쉬었다<br>나서면'}</span>`+
-    `<b class="tnum">${r.wait}<em>분</em></b>`).join('');
+  document.getElementById('drain').textContent=` — 이 차들이 다 빠지는 데 약 ${mins}분`;
+  document.getElementById('a3').innerHTML = [
+    ['공연 끝나고<br>출차가 몰리는 동안', `${rng('minutes')}<em>분</em>`],
+    ['그동안 빠져나가는<br>속도',          `${rng('perMin')}<em>대/분</em>`],
+    ['파도가 지난 뒤',                     `${rng('afterPerMin')}<em>대/분</em>`],
+  ].map(r=>`<span>${r[0]}</span><b class="tnum">${r[1]}</b>`).join('');
   document.getElementById('v3').textContent =
-    `계산상 주차장을 벗어나는 때는 어느 쪽이든 끝나고 ${mins}분쯤입니다`;
-  const lo=Math.min(...D.waves.map(x=>x.excess)), hi=Math.max(...D.waves.map(x=>x.excess));
+    `바로 나서면 파도 한가운데, ${hi('minutes')}분쯤 뒤면 줄이 거의 없습니다`;
+  const w=D.waves.map(x=>x.excess);
   document.getElementById('d3').innerHTML =
-    `위 숫자는 <b>차 안에서 기다리는 시간</b>입니다. 공연이 끝나면 ${N(n)}대가 한꺼번에 움직이는데,
-     출구는 1분에 ${cap}대까지만 내보냅니다. 그래서 다 빠지는 데 ${mins}분이 걸립니다.<br>
-     <b>먼저 나선다고 빨리 못 갑니다.</b> 줄의 앞이 아니라 줄 안에 설 뿐입니다.
-     공원에서 시간을 보내다 나오면, 나가는 때는 비슷하면서 차 안에 갇히는 시간만 줄어듭니다.<br>
-     2024년 7월 공연일에 평일 같은 시각보다 실제로 더 나간 차가 ${N(lo)}~${N(hi)}대였습니다.
-     <br>입력한 차량 수를 반복 관측된 처리율로 나눈 <b>단순 환산값</b>입니다. 실제 대기시간이나
-     출차 완료 시각을 보장하지 않습니다. 관람객수를 차량 수로 바꾸는 계수도 공개 데이터에 없어 직접 넣습니다.`;
+    `세 숫자는 2024년 7월 두 공연일에서 직접 센 값입니다.
+     ${SG.map(s=>`${s.date.slice(5).replace('-','/')}은 ${s.from}부터 ${s.minutes}분 동안 ${N(s.cars)}대`).join(', ')}가 나갔습니다.
+     그 뒤로는 출구 능력의 3분의 1 아래로 떨어져 줄이 생기지 않습니다.<br>
+     <b>먼저 나선다고 늦게 나가지는 않습니다.</b> 먼저 나서면 빨리 빠져나가는 대신 차 안에서 기다리고,
+     늦게 나서면 덜 기다리는 대신 늦게 나갑니다. 어느 쪽이 나은지는 이 데이터로 정하지 못합니다.<br>
+     위 ${mins}분은 ${N(n)}대를 ${cap}대/분으로 나눈 값입니다. 주차장 전체가 비는 시간이지
+     한 사람의 대기시간이 아닙니다. 2024년 7월 공연일에 평일 같은 시각보다 더 나간 차는
+     ${N(Math.min(...w))}~${N(Math.max(...w))}대였고, 관람객수를 차량 수로 바꾸는 계수는
+     공개 데이터에 없어 직접 넣습니다.`;
 }
 
-function chart(curves, cap){
-  const W=900,H=330,P={t:26,r:18,b:36,l:52};
-  const keys=Object.keys(curves).sort();
-  const times=[...new Set(keys.flatMap(k=>Object.keys(curves[k])))].sort();
-  const raw=c=>times.map(t=>c[t]==null?null:c[t]/5);
-  const smooth=c=>times.map((t,i)=>{
-    const w=[-1,0,1].map(o=>c[times[i+o]]).filter(v=>v!=null);
+function chart(curves, cap, surge){
+  // viewBox 는 일부러 좁게 둔다 — 폰에서 글자가 같이 줄어 읽히지 않기 때문
+  const W=560,H=300,P={t:34,r:14,b:40,l:40};
+  const keys=Object.keys(curves).sort().reverse();
+  const offs=[...new Set(keys.flatMap(k=>Object.keys(curves[k]).map(Number)))].sort((a,b)=>a-b);
+  const g=(c,o)=>c[String(o)]==null?null:c[String(o)]/5;
+  const smooth=c=>offs.map(o=>{const w=[-5,0,5].map(d=>c[String(o+d)]).filter(v=>v!=null);
     return w.length? w.reduce((a,b)=>a+b,0)/w.length/5 : null;});
-  const series=keys.map(k=>({name:k,v:smooth(curves[k]),r:raw(curves[k])}));
-  const x=i=>P.l+i*(W-P.l-P.r)/(times.length-1);
-  const maxV=Math.max(cap*1.3,...series.flatMap(s=>s.v.filter(v=>v!=null)));
-  const y=v=>P.t+(1-v/maxV)*(H-P.t-P.b);
-  const col=['#8e1d28','#0f5047'];
-  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="공연일 밤 출차량이 분당 ${cap}대 수준에서 평평해지는 곡선">`;
-  for(let g=1;g<=4;g++){const v=maxV*g/4;
-    s+=`<text x="${P.l-10}" y="${y(v)+5}" text-anchor="end" font-size="13" fill="#474c4f">${v.toFixed(0)}</text>`;}
-  s+=`<rect x="${P.l}" y="${y(maxV)}" width="${W-P.l-P.r}" height="${y(cap)-y(maxV)}" fill="rgba(20,23,26,.08)"/>`
-   + `<text x="${W-P.r}" y="${y(cap)-11}" text-anchor="end" font-size="14" font-weight="600" fill="#14171a">출차 처리율 상한 ${cap} 대/분</text>`;
-  times.forEach((t,i)=>{ if(t.endsWith(':00'))
-    s+=`<text x="${x(i)}" y="${H-P.b+20}" text-anchor="middle" font-size="13" fill="#474c4f">${t}</text>`;});
+  const series=keys.map(k=>({name:k, v:smooth(curves[k]), r:offs.map(o=>g(curves[k],o)),
+                             s:surge.find(x=>x.date===k)}));
+  const x=o=>P.l+(o-offs[0])*(W-P.l-P.r)/(offs[offs.length-1]-offs[0]);
+  const top=Math.ceil(Math.max(cap*1.2,...series.flatMap(s=>s.r.filter(v=>v!=null)))/10)*10;
+  const y=v=>P.t+(1-v/top)*(H-P.t-P.b);
+  const col=['#0f5047','#8e1d28'];
+  let o='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="두 공연일의 출차 곡선을 '
+       +'몰리기 시작한 때로 맞춰 겹친 그래프. 둘 다 분당 '+cap+'대 선에서 평평해진다">';
+  for(let v=10;v<=top;v+=10){
+    o+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}" stroke="#14171a" opacity=".08"/>`
+      +`<text x="${P.l-7}" y="${y(v)+6}" text-anchor="end" font-size="16" fill="#474c4f">${v}</text>`;}
+  o+=`<line x1="${x(0)}" x2="${x(0)}" y1="${P.t}" y2="${H-P.b}" stroke="#14171a" opacity=".28" stroke-width="1.5"/>`;
+  offs.filter(v=>v%15===0).forEach(v=>{
+    o+=`<text x="${x(v)}" y="${H-P.b+23}" text-anchor="middle" font-size="16" `
+      +`font-weight="${v===0?700:400}" fill="${v===0?'#14171a':'#474c4f'}">${v===0?'몰리기 시작':v+'분'}</text>`;});
+  // 상한선 — 이 그래프의 요점
+  o+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(cap)}" y2="${y(cap)}" stroke="#14171a" stroke-width="2.2" stroke-dasharray="8 5"/>`
+    +`<text x="${W-P.r}" y="${y(cap)-9}" text-anchor="end" font-size="17" font-weight="700" fill="#14171a" `
+    +`style="paint-order:stroke;stroke:#eceeed;stroke-width:5px;stroke-linejoin:round">출차 처리율 상한 ${cap}대/분</text>`;
   series.forEach((ser,ki)=>{
-    const rp=ser.r.map((v,i)=>v==null?null:[x(i),y(v)]).filter(Boolean);
-    s+=`<path d="${rp.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')}" fill="none" stroke="${col[ki]}" stroke-width="1" opacity=".25"/>`;
-    const pts=ser.v.map((v,i)=>v==null?null:[x(i),y(v)]).filter(Boolean);
-    s+=`<path d="${pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')}" fill="none" stroke="${col[ki]}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>`;
-    let bi=0; ser.v.forEach((v,i)=>{ if(v!=null && v>(ser.v[bi]??0)) bi=i; });
-    s+=`<text x="${x(bi)}" y="${y(ser.v[bi])-14-ki*20}" text-anchor="middle" font-size="14" font-weight="600" fill="${col[ki]}">${ser.name}</text>`;
+    const path=a=>a.map((v,i)=>v==null?null:[x(offs[i]),y(v)]).filter(Boolean)
+      .map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+    o+=`<path d="${path(ser.r)}" fill="none" stroke="${col[ki]}" stroke-width="1" opacity=".22"/>`
+      +`<path d="${path(ser.v)}" fill="none" stroke="${col[ki]}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const e=ser.s.minutes, ye=ser.v[offs.indexOf(e)];
+    if(ye!=null) o+=`<circle cx="${x(e)}" cy="${y(ye)}" r="5" fill="${col[ki]}"/>`
+      +`<text x="${x(e)+(ki?8:-8)}" y="${y(ye)+(ki?26:20)}" text-anchor="${ki?'start':'end'}" font-size="16" font-weight="700" `
+      +`fill="${col[ki]}" style="paint-order:stroke;stroke:#eceeed;stroke-width:5px;stroke-linejoin:round">`
+      +`${e}분에 끝</text>`;
+    o+=`<text x="${P.l+4}" y="${P.t-16+ki*19}" font-size="17" font-weight="700" fill="${col[ki]}">${ser.name}</text>`;
   });
-  return s+'</svg>';
+  return o+'</svg>';
 }
 
 // 들어올 때 올라오기 — 스크립트가 죽어도 내용은 그대로 보인다
