@@ -208,7 +208,7 @@ footer b{color:#f2f2f2;font-weight:500}
     <div class="motif arch" id="motif">
       <div class="mk">
         <b class="tnum" id="mkGap">49%p</b>
-        <span>같은 날 같은 시각에 재어도 구역마다 만차 비율이 이만큼 벌어집니다.</span>
+        <span>관측 시간대를 맞춰 세어도 구역마다 만차 비율이 이만큼 벌어집니다.</span>
       </div>
     </div>
   </div>
@@ -321,7 +321,7 @@ footer b{color:#f2f2f2;font-weight:500}
     <h2>구역마다 두 배 넘게 다릅니다</h2>
     <div class="narrow">
       <p>관람객이 많은 날이라고 모든 구역이 같이 차지는 않습니다.
-        같은 날 같은 시간대에 재도, 가장 먼저 차는 구역과 끝까지 자리가 남는 구역이 뚜렷하게 갈립니다.</p>
+        관측 시간대를 맞춰 세면, 만차 라벨 비율이 높았던 구역과 낮았던 구역이 뚜렷하게 갈립니다.</p>
     </div>
     <div class="marks" id="zoneMarks"></div>
     <table>
@@ -330,6 +330,7 @@ footer b{color:#f2f2f2;font-weight:500}
       <tbody id="t2"></tbody>
     </table>
     <div class="narrow">
+      <p id="syncNote"></p>
       <p>빈 쪽이 남아 있으니 <b>분산을 유도할 여지</b>가 있습니다.
         다만 이 서비스로 실제 분산이 일어나는지는 아직 검증되지 않았습니다.</p>
       <p>그리고 만차 비율이 낮다고 그 구역이 최선은 아닙니다.
@@ -447,9 +448,9 @@ function boot(){
   const hi=D.zones[0], lo=D.zones[D.zones.length-1];
   document.getElementById('zoneMarks').innerHTML =
     `<div class="mark field-full"><b>${hi.zone}</b><span>관람객 1만 명 이상인 날 만차 비율
-      <b>${hi.fullRate}%</b>. 가장 먼저 차는 구역입니다. 관측 ${hi.n}건.</span></div>
-     <div class="mark field-free"><b>${lo.zone}</b><span>같은 날 같은 시간대 만차 비율
-      <b>${lo.fullRate}%</b>. 가장 늦게까지 자리가 남았던 구역입니다. 관측 ${lo.n}건.</span></div>`;
+      <b>${hi.fullRate}%</b>. '만차' 라벨이 가장 많이 붙은 구역입니다. 관측 ${hi.n}건.</span></div>
+     <div class="mark field-free"><b>${lo.zone}</b><span>같은 조건에서 잰 만차 비율
+      <b>${lo.fullRate}%</b>. 가장 적게 붙은 구역입니다. 관측 ${lo.n}건.</span></div>`;
   document.getElementById('t2').innerHTML = D.zones.map(z=>`<tr>
     <td>${z.zone}</td><td>${z.n}</td><td><b>${z.fullRate}%</b></td>
     <td><span class="meter"><i class="${z.fullRate>=50?'hot':''}" style="width:${z.fullRate}%"></i></span></td>
@@ -466,9 +467,16 @@ function boot(){
     <td>${w.from==='-'?'—':w.from+'~'+w.to}</td><td>+${N(w.excess)}대</td></tr>`).join('');
 
   const ML={unit:'집계 단위',label:'만차 판정',window:'쓴 시간창',why:'왜 통제했나',
-            missing:'결측치',zoneMin:'구역 기준',excess:"'초과 출차'의 뜻",cap:"'처리율 상한'의 뜻"};
+            missing:'결측치',congYear:'쓴 연도',zoneMin:'구역 기준',sync:'구역 격차는 짝비교가 아니다',
+            excess:"'초과 출차'의 뜻",cap:"'처리율 상한'의 뜻",capDays:'상한에 닿은 날'};
   document.getElementById('method').innerHTML = Object.keys(ML).filter(k=>D.method[k])
     .map(k=>`<li><b>${ML[k]}</b>. ${D.method[k]}</li>`).join('');
+  const S=D.zoneSync;
+  document.getElementById('syncNote').innerHTML =
+    `위 순위는 같은 조건에서 구역별로 모아 센 값이고, 두 구역을 같은 순간에 맞대어 본 값은 아닙니다.
+     그래서 따로 확인했습니다. <b>같은 날 같은 분에 세 구역 이상을 함께 관측한 ${S.multi}번 중 ${S.mixed}번(${S.mixedRate}%)은
+     만차인 구역과 그렇지 않은 구역이 동시에 있었습니다.</b>
+     다만 ${S.hi}와 ${S.lo}가 같은 분에 함께 찍힌 경우는 ${S.pairN}번뿐이라, 두 구역만 직접 맞대어 보기에는 표본이 모자랍니다.`;
   document.getElementById('srcs').innerHTML = D.meta.sources
     .map(x=>`${x.name} (${x.period}, ${x.rows}건)`).join('<br>');
   document.getElementById('built').textContent = '데이터 기준 '+D.meta.built;
@@ -512,7 +520,7 @@ function exitCard(){
     `<span>${r.d===0?'공연 끝나고<br>바로 나서면':r.d+'분 쉬었다<br>나서면'}</span>`+
     `<b class="tnum">${r.wait}<em>분</em></b>`).join('');
   document.getElementById('v3').textContent =
-    `어느 쪽이든 주차장을 벗어나는 때는 끝나고 ${mins}분쯤으로 같습니다`;
+    `계산상 주차장을 벗어나는 때는 어느 쪽이든 끝나고 ${mins}분쯤입니다`;
   const lo=Math.min(...D.waves.map(x=>x.excess)), hi=Math.max(...D.waves.map(x=>x.excess));
   document.getElementById('d3').innerHTML =
     `위 숫자는 <b>차 안에서 기다리는 시간</b>입니다. 공연이 끝나면 ${N(n)}대가 한꺼번에 움직이는데,
@@ -520,7 +528,8 @@ function exitCard(){
      <b>먼저 나선다고 빨리 못 갑니다.</b> 줄의 앞이 아니라 줄 안에 설 뿐입니다.
      공원에서 시간을 보내다 나오면, 나가는 때는 비슷하면서 차 안에 갇히는 시간만 줄어듭니다.<br>
      2024년 7월 공연일에 평일 같은 시각보다 실제로 더 나간 차가 ${N(lo)}~${N(hi)}대였습니다.
-     관람객수를 차량 수로 바꾸는 계수는 공개 데이터에 없어 직접 넣습니다.`;
+     <br>입력한 차량 수를 반복 관측된 처리율로 나눈 <b>단순 환산값</b>입니다. 실제 대기시간이나
+     출차 완료 시각을 보장하지 않습니다. 관람객수를 차량 수로 바꾸는 계수도 공개 데이터에 없어 직접 넣습니다.`;
 }
 
 function chart(curves, cap){

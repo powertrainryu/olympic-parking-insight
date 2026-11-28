@@ -67,6 +67,21 @@ chk("구역 최고 만차", f"{zz[0][0]} {zz[0][1]}%", f"{D['zones'][0]['zone']}
 chk("구역 최저 만차", f"{zz[-1][0]} {zz[-1][1]}%", f"{D['zones'][-1]['zone']} {D['zones'][-1]['fullRate']}%")
 chk("구역 격차", zz[0][1]-zz[-1][1], D["summary"]["zoneGap"], "%p")
 
+# 동시 관측 — 같은 날 같은 '분'에 여러 구역을 함께 쟀는가
+sy = collections.defaultdict(dict)
+for r in cong_all:
+    if not r["등록일"].startswith("2025"): continue
+    if ev.get(r["등록일"], 0) >= 10000 and 9 <= int(r["등록시간"][:2]) < 17:
+        sy[(r["등록일"], r["등록시간"][:5])][r["주차구역"]] = r["혼잡도"]
+mu = [v for v in sy.values() if len(v) >= 3]
+mx = [v for v in mu if any(x == "만차" for x in v.values()) and any(x != "만차" for x in v.values())]
+S = D["zoneSync"]
+chk("3구역 이상 동시 관측 묶음", len(mu), S["multi"], "묶음")
+chk("그중 만차·여유 공존", len(mx), S["mixed"], "묶음")
+pr = [(v[S["hi"]], v[S["lo"]]) for v in sy.values() if S["hi"] in v and S["lo"] in v]
+chk(f"{S['hi']}·{S['lo']} 동시 관측", len(pr), S["pairN"], "번")
+print(f"    → 두 구역을 직접 짝지어 비교하기엔 {S['pairN']}번뿐. 49%p 는 짝비교가 아니라 같은 조건 집계값이다")
+
 # 출차 상한
 o5 = collections.Counter()
 for r in inout:
@@ -79,7 +94,10 @@ for d in ["2024-07-12","2024-07-13","2024-07-14","2024-07-20","2024-07-21","2024
     best.append((round(max(sum(v[i:i+6])/6 for i in range(len(v)-5))/5, 1), d))
 best.sort(reverse=True)
 chk("출차 처리율 상한 (30분 지속)", best[0][0], D["exit"]["observedCapPerMin"], " 대/분")
-print(f"    1위 {best[0][1]} {best[0][0]}/분 · 2위 {best[1][1]} {best[1][0]}/분 — 두 날이 독립적으로 같은 수준")
+chk("상한 수준에 닿은 날", sum(1 for v, _ in best if v >= best[0][0]*0.95), D["capDays"]["atCap"], "일")
+chk("7월 공연일", len(best), D["capDays"]["eventDays"], "일")
+print(f"    1위 {best[0][1]} {best[0][0]}/분 · 2위 {best[1][1]} {best[1][0]}/분 — 연이은 이틀이라 서로 독립이라고 보지 않는다")
+print(f"    나머지 5일은 {', '.join(str(v) for v, _ in best[2:])} 대/분")
 
 print(f"\n{'─'*60}\n  통과 {ok} / 불일치 {fail}")
 raise SystemExit(1 if fail else 0)

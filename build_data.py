@@ -133,6 +133,28 @@ for r in cong:
 zones = sorted(({"zone":z, "n":sum(c.values()), "fullRate":round(c["만차"]/sum(c.values())*100)}
                 for z,c in zone.items() if sum(c.values()) >= 10), key=lambda x: -x["fullRate"])
 
+# 같은 날 같은 '분'에 여러 구역을 함께 관측한 묶음 — 편중이 동시에 있었는지 직접 확인한다
+sync = collections.defaultdict(dict)
+for r in cong:
+    h = int(r["등록시간"][:2])
+    if ev.get(r["등록일"], 0) >= 10000 and WINDOW[0] <= h < WINDOW[1]:
+        sync[(r["등록일"], r["등록시간"][:5])][r["주차구역"]] = r["혼잡도"]
+multi = [v for v in sync.values() if len(v) >= 3]
+mixed = [v for v in multi if any(x == "만차" for x in v.values())
+                         and any(x != "만차" for x in v.values())]
+_hi, _lo = zones[0]["zone"], zones[-1]["zone"]
+pairs = [(v[_hi], v[_lo]) for v in sync.values() if _hi in v and _lo in v]
+zoneSync = {"batches": len(sync), "multi": len(multi), "mixed": len(mixed),
+            "mixedRate": round(len(mixed)/len(multi)*100) if multi else 0,
+            "hi": _hi, "lo": _lo, "pairN": len(pairs),
+            "pairHi": sum(1 for a,b in pairs if a=="만차" and b!="만차"),
+            "pairLo": sum(1 for a,b in pairs if a!="만차" and b=="만차")}
+
+# 상한에 실제로 닿은 날이 몇 날인가 (7월 공연일 전체 대비)
+capDays = {"eventDays": len(plateau),
+           "atCap": sum(1 for p in plateau if p["perMin"] >= cap*0.95),
+           "rest": [p["perMin"] for p in plateau[2:]]}
+
 days = sorted(({"date":d,"aud":a,"name":nm[d]} for d,a in ev.items()), key=lambda x: x["date"])
 month = collections.Counter(); big = collections.Counter()
 for d in days:
@@ -152,7 +174,7 @@ data = {
   "waves": waves,
   "stay": {"medianMin": round(statistics.median(stay)), "n": len(stay)},
   "buckets": buckets, "bucketsAll": bucketsAll, "hourMix": hourMix,
-  "zones": zones, "days": days,
+  "zones": zones, "zoneSync": zoneSync, "capDays": capDays, "days": days,
   "method": {
     "unit": "혼잡도 '관측 1건'. 일수나 시간으로 가중하지 않았다",
     "label": "만차/혼잡/원활은 기관이 원본 데이터에 직접 붙인 라벨이다. 다시 판정하지 않았다",
@@ -160,6 +182,16 @@ data = {
     "why": "저녁 관측은 집단별 비중이 크게 달라(작은 공연일일수록 저녁 비중이 높음) 통제하지 않으면 작은 공연의 만차율이 낮게 나온다",
     "missing": "혼잡도·등록시각 결측 0건. 보간하지 않았다",
     "zoneMin": "구역별 집계는 관측 10건 이상인 구역만",
+    "sync": f"구역 간 격차는 같은 조건(1만+ 날·9~17시)에서 구역별로 모아 센 값이지, "
+            f"두 구역을 같은 순간에 짝지어 비교한 값이 아니다. "
+            f"다만 같은 날 같은 분에 3개 구역 이상을 함께 관측한 {zoneSync['multi']}묶음 중 "
+            f"{zoneSync['mixed']}묶음({zoneSync['mixedRate']}%)에서 만차인 구역과 그렇지 않은 구역이 함께 있었다. "
+            f"{zoneSync['hi']}와 {zoneSync['lo']}가 같은 분에 함께 찍힌 경우는 {zoneSync['pairN']}번뿐이라 "
+            f"두 구역의 직접 짝비교는 표본이 부족하다",
+    "capDays": f"상한 {cap}대/분에 닿은 날은 2024년 7월 공연일 {capDays['eventDays']}일 중 "
+               f"{capDays['atCap']}일이다. 나머지는 {', '.join(str(v) for v in capDays['rest'])}대/분. "
+               f"그 두 날({plateau[0]['date']}, {plateau[1]['date']})은 연이은 이틀이라 서로 독립된 사례로 보지 않는다",
+    "congYear": "혼잡도 원본 699행 중 2025년 669행만 썼다. 2026년 30행은 8월까지뿐이라 구간별 비교에 쓰지 않았다",
     "excess": "'평일 대비 초과'는 공연일 17시 이후 실제 출차량에서 같은 시각 평일 평균을 뺀 값의 합이다. 대기열 길이가 아니라 더 나간 차의 수다",
     "cap": "'출차 처리율 상한'은 반복 관측된 상한값이지 설비의 물리적 최대치가 아니다. 정산·신호·진출입 동선이 함께 작용한 결과다",
   },
