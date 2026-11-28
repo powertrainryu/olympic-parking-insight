@@ -164,6 +164,9 @@ td b{font-weight:600}
 .menu li b{font-weight:600}
 
 details{margin-top:clamp(26px,3vw,40px)}
+.ansmore{margin-top:14px}
+.ansmore summary{font-size:var(--step-small);font-weight:500;color:var(--muted);padding:8px 0}
+.ansmore .ansd{margin-top:4px}
 summary{cursor:pointer;font-weight:600;font-size:var(--step-body);padding:14px 0}
 figure{margin:0}
 svg{display:block;width:100%;height:auto}
@@ -227,8 +230,7 @@ footer b{color:#f2f2f2;font-weight:500}
         이 서비스는 그 기록으로 <b>앞으로 열릴 공연일의 주차 위험을 미리 추정</b>합니다.
         지금 몇 자리 비었는지를 보여주는 것이 아니라, 차를 가져갈지·어디에 댈지·언제 나올지를
         미리 정하게 하는 쪽입니다.</p>
-      <p class="small">쓴 자료는 한국체육산업개발이 공공데이터포털에 개방한 네 종이고, 화면 수치는 그중 세 종에서 나옵니다.
-        화면의 모든 숫자는 원본에서 그대로 다시 만들어집니다.</p>
+
     </div>
   </div>
 </section>
@@ -252,13 +254,13 @@ footer b{color:#f2f2f2;font-weight:500}
           <h3 class="ansq">차를 가져갈까?</h3>
           <div class="ansa tnum" id="a1">—</div>
           <b class="verd" id="v1"></b>
-          <div class="ansd" id="d1"></div>
+          <details class="ansmore"><summary>이 숫자, 어떻게 나왔나</summary><div class="ansd" id="d1"></div></details>
         </div>
         <div>
           <h3 class="ansq">어디에 주차할까?</h3>
           <div class="ansa" id="a2" style="font-size:clamp(1.2rem,2.2vw,1.6rem)">—</div>
           <div class="zrow" id="z2"></div>
-          <div class="ansd" id="d2"></div>
+          <details class="ansmore"><summary>구역 순위의 조건과 한계</summary><div class="ansd" id="d2"></div></details>
         </div>
         <div>
           <h3 class="ansq">언제 출발할까?</h3>
@@ -266,7 +268,7 @@ footer b{color:#f2f2f2;font-weight:500}
           <b class="verd" id="v3"></b>
           <label for="cars" style="margin-top:14px">한꺼번에 나오는 차량 <span class="tnum" id="carsv"></span>대<span id="drain"></span></label>
           <input type="range" id="cars">
-          <div class="ansd" id="d3"></div>
+          <details class="ansmore"><summary>이 숫자, 어떻게 나왔나</summary><div class="ansd" id="d3"></div></details>
         </div>
       </div>
     </div>
@@ -331,13 +333,18 @@ footer b{color:#f2f2f2;font-weight:500}
       <tbody id="t2"></tbody>
     </table>
     <div class="narrow">
-      <p id="syncNote"></p>
       <p>빈 쪽이 남아 있으니 <b>분산을 유도할 여지</b>가 있습니다.
         다만 이 서비스로 실제 분산이 일어나는지는 아직 검증되지 않았습니다.</p>
-      <p>그리고 만차 비율이 낮다고 그 구역이 최선은 아닙니다.
-        공연장까지의 거리, 구역별 실제 주차 면수, 그날의 운영 여부는 공개 데이터에 없습니다.
-        이 순위는 <b>'상대적으로 덜 찼던 곳'</b>이지 '가장 좋은 자리'가 아닙니다.</p>
     </div>
+    <details>
+      <summary>이 순위를 어디까지 믿을 수 있나</summary>
+      <div class="narrow" style="margin-top:14px">
+        <p class="small" id="syncNote"></p>
+        <p class="small">만차 비율이 낮다고 그 구역이 최선은 아닙니다.
+          공연장까지의 거리, 구역별 실제 주차 면수, 그날의 운영 여부는 공개 데이터에 없습니다.
+          이 순위는 <b>'상대적으로 덜 찼던 곳'</b>이지 '가장 좋은 자리'가 아닙니다.</p>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -356,15 +363,22 @@ footer b{color:#f2f2f2;font-weight:500}
       <div id="chart"></div>
       <figcaption id="capdesc"></figcaption>
     </figure>
+    <details>
+      <summary>선과 점은 무엇인가</summary>
+      <div class="narrow" style="margin-top:14px"><p class="small" id="capmore"></p></div>
+    </details>
     <table>
       <caption>공연일마다의 퇴장 물결</caption>
       <thead><tr><th>공연일</th><th>최대</th><th>상한 근처</th><th>구간</th><th>평일 대비 초과 출차</th></tr></thead>
       <tbody id="t3"></tbody>
     </table>
-    <div class="narrow">
-      <p class="small">'평일 대비 초과 출차'는 공연일 17시 이후 실제 출차량에서 같은 시각 평일 평균을 뺀 값의 합입니다.
-        대기열 길이가 아니라 더 나간 차의 수입니다.</p>
-    </div>
+    <details>
+      <summary>'평일 대비 초과 출차'가 무슨 뜻인가</summary>
+      <div class="narrow" style="margin-top:14px">
+        <p class="small">공연일 17시 이후 실제 출차량에서 같은 시각 평일 평균을 뺀 값의 합입니다.
+          대기열 길이가 아니라 더 나간 차의 수입니다.</p>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -372,10 +386,6 @@ footer b{color:#f2f2f2;font-weight:500}
   <div class="wrap stack">
     <h2>세는 방법과<br>더 열렸으면 하는 자료</h2>
     <div class="menu">
-      <div>
-        <h3>세는 방법</h3>
-        <ul id="method"></ul>
-      </div>
       <div>
         <h3>추가 개방 제안</h3>
         <ul>
@@ -387,11 +397,15 @@ footer b{color:#f2f2f2;font-weight:500}
         </ul>
       </div>
     </div>
-    <div class="narrow">
-      <p class="small">연계 정보를 실제로 받아 보면 차량 대수와 날씨가 들어 있지 않습니다. 공연명과 관람객수뿐입니다.
-        분단위 입출차는 2024년 7월분만, 관람객수는 2025년분만 있어 두 자료를 날짜로 이을 수 없습니다.
-        그래서 2024년 7월은 무슨 일이 벌어지나, 2025년은 얼마나 자주·크게 일어나나로 따로 씁니다.</p>
-    </div>
+    <details>
+      <summary>세는 방법 — 집계 단위, 쓴 시간창, 결측 처리</summary>
+      <ul id="method" style="margin-top:14px"></ul>
+      <div class="narrow" style="margin-top:18px">
+        <p class="small">연계 정보를 실제로 받아 보면 차량 대수와 날씨가 들어 있지 않습니다. 공연명과 관람객수뿐입니다.
+          분단위 입출차는 2024년 7월분만, 관람객수는 2025년분만 있어 두 자료를 날짜로 이을 수 없습니다.
+          그래서 2024년 7월은 무슨 일이 벌어지나, 2025년은 얼마나 자주·크게 일어나나로 따로 씁니다.</p>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -461,8 +475,9 @@ function boot(){
   document.getElementById('chart').innerHTML = chart(ex.surgeCurves, ex.observedCapPerMin, ex.surge);
   const p=ex.plateau;
   document.getElementById('capdesc').textContent =
-    `가로축은 시계가 아니라 각 밤에 출차가 몰리기 시작한 때부터 흐른 시간입니다 `
-   +`(${ex.surge.map(g=>g.date+' '+g.from).join(', ')}). `
+    '가로축은 시계가 아니라, 각 밤에 출차가 몰리기 시작한 때부터 흐른 시간입니다.';
+  document.getElementById('capmore').innerHTML =
+    `두 밤이 몰리기 시작한 시각은 ${ex.surge.map(g=>g.date+' '+g.from).join(', ')}입니다. `
    +`굵은 선은 15분 이동평균, 옅은 선은 5분 단위 원시값, 점선은 30분 지속 최대치 ${ex.observedCapPerMin}대/분입니다. `
    +`점은 몰리는 구간이 끝난 지점으로, 그 뒤로는 ${ex.surge.map(g=>g.afterPerMin).join('·')}대/분까지 떨어집니다.`;
   document.getElementById('t3').innerHTML = D.waves.map(w=>`<tr>
