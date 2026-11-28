@@ -119,4 +119,7 @@ print("    파도가 끝난 뒤 30분은 " + " · ".join(f"{g['afterPerMin']}대
       + f" — 상한 {D['exit']['observedCapPerMin']}대/분보다 한참 아래라 줄이 생기지 않는다")
 
 print(f"\n{'─'*60}\n  통과 {ok} / 불일치 {fail}")
+json.dump({"checks": ok + fail, "passed": ok, "failed": fail},
+          open(pathlib.Path(__file__).parent / "data/verify.json", "w", encoding="utf-8"),
+          ensure_ascii=False, indent=1)
 raise SystemExit(1 if fail else 0)
