@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""원본 4종에서 핵심 숫자를 build_data.py 와 별개 코드로 다시 세어 대조한다.
+"""공개한 원본 파일에서 핵심 숫자를 build_data.py 와 별개 코드로 다시 세어 대조한다.
 집계 단위를 섞지 않았는지 확인하는 것이 목적."""
 import csv, json, collections, datetime as dt, statistics, pathlib
 R = pathlib.Path(__file__).parent / "source-data"
@@ -27,6 +27,16 @@ print("── 화면에 나오는 숫자 대조 ──────────�
 # 공연일 / 1만+
 chk("2025 공연일 수", len(evd), D["summary"]["showDays2025"], "일")
 chk("관람객 1만 이상인 날", sum(1 for r in evd if int(r["aud"]) >= 10000), D["summary"]["bigDays2025"], "일")
+
+# 공연일 목록(evd)은 연계 API 파싱본(link)의 일 단위 접기다. 그 파생이 재현되는지 본다.
+dayaud = collections.defaultdict(int)
+for r in link:
+    if r["name"].strip() and int(r["aud"] or 0) > 0:
+        dayaud[r["ts"][:10]] = max(dayaud[r["ts"][:10]], int(r["aud"]))
+chk("공연일 목록 재현 — 날짜", len(set(dayaud) ^ {r["ts"] for r in evd}), 0, "일 차이")
+chk("공연일 목록 재현 — 관람객수",
+    sum(1 for r in evd if dayaud.get(r["ts"]) != int(r["aud"])), 0, "건 불일치")
+print(f"    → 공연일 목록 {len(evd)}일은 파싱본 {len(link):,}행에서 그대로 다시 접힌다 (공연명 대표값만 별개)")
 
 # 체류
 pair = [r for r in inout if (r["입차일시"] or "").strip() and (r["출차일시"] or "").strip()]
