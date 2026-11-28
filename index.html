@@ -58,7 +58,7 @@ a{color:inherit}
   padding:16px 34px 18px;border-radius:28px 28px 0 0;line-height:1}
 .cta:hover{background:#0a3a34}
 .motifwrap{margin-top:clamp(30px,4vw,54px);padding:0 clamp(8px,2vw,28px)}
-.motif{position:relative;height:clamp(230px,30vw,400px);background:var(--free);
+.motif{position:relative;height:clamp(230px,30vw,400px);background:var(--free);color:var(--on);
   --shoulder:clamp(60px,16vw,300px)}
 .motif .mk{position:absolute;inset:auto 0 0 0;display:flex;align-items:flex-end;
   justify-content:space-between;flex-wrap:wrap;
@@ -129,6 +129,7 @@ th:first-child,td:first-child{text-align:left;font-variant-numeric:normal}
 thead th{font-weight:500;color:var(--ink)}
 tbody tr:last-child td{border-bottom:none}
 td b{font-weight:600}
+@media(max-width:440px){th,td{padding:10px 4px;font-size:.92em}}
 .meter{display:block;height:24px;background:rgba(10,10,10,.08)}
 .meter i{display:block;height:100%;background:var(--ink)}
 .meter i.hot{background:var(--full)}
@@ -201,7 +202,7 @@ footer b{color:#f2f2f2;font-weight:500}
     <div class="motif arch" id="motif">
       <div class="mk">
         <b class="tnum" id="mkGap">49%p</b>
-        <span>같은 날, 같은 시각에 재도 구역마다 만차 비율이 이만큼 벌어집니다.</span>
+        <span>같은 날 같은 시각에 재어도 구역마다 만차 비율이 이만큼 벌어집니다.</span>
       </div>
     </div>
   </div>
@@ -255,6 +256,7 @@ footer b{color:#f2f2f2;font-weight:500}
         <div>
           <h3 class="ansq">언제 출발할까?</h3>
           <div class="ansa tnum" id="a3">—</div>
+          <b class="verd" id="v3">공연이 끝나고 차가 다 빠질 때까지</b>
           <label for="cars" style="margin-top:14px">한꺼번에 나오는 차량 <span class="tnum" id="carsv"></span>대</label>
           <input type="range" id="cars">
           <div class="ansd" id="d3"></div>
@@ -422,7 +424,7 @@ function boot(){
   document.getElementById('aud').oninput = e=>render(+e.target.value);
 
   const cars=document.getElementById('cars'), ex2=D.waves.map(w=>w.excess);
-  cars.min=Math.min(...ex2); cars.max=Math.max(...ex2); cars.step=25;
+  cars.min=Math.min(...ex2); cars.max=Math.max(...ex2); cars.step=1;
   cars.value=[...ex2].sort((a,b)=>a-b)[Math.floor(ex2.length/2)];
   cars.oninput = exitCard;
   setAud(D.days[+sel.value].aud);
@@ -475,12 +477,14 @@ function bucketOf(a){
 function render(a){
   document.getElementById('audv').textContent = N(a);
   const b=bucketOf(a);
-  document.getElementById('a1').innerHTML = `만차 ${b.fullRate}<em>%</em>`;
+  document.getElementById('a1').innerHTML =
+    `<em>과거 10번 중</em> ${Math.round(b.fullRate/10)}번<em> 만차</em>`;
   document.getElementById('v1').textContent =
     b.fullRate>=45 ? '지하철을 권합니다' : b.fullRate>=35 ? '여유 구역을 노리면 가능합니다' : '차로 가도 됩니다';
   document.getElementById('d1').innerHTML =
-    `${b.label} 구간 · ${b.days}일 ${b.n}건 관측 중 만차 ${b.full} · 혼잡 ${b.busy} · 원활 ${b.free}<br>
-     같은 조건의 과거 관측 중 '만차' 라벨이 차지한 비율입니다. 그날 만차가 될 확률이 아닙니다.`;
+    `${b.label} 구간입니다. 비슷한 규모의 공연일 ${b.days}일을 ${b.n}번 관측했는데,
+     그중 ${b.full}번이 '만차'였습니다(${b.fullRate}%). 혼잡 ${b.busy}번 · 원활 ${b.free}번.<br>
+     같은 조건의 과거 기록일 뿐, 그날 만차가 될 확률이 아닙니다.`;
 
   const z=[...D.zones].sort((x,y)=>x.fullRate-y.fullRate);
   document.getElementById('a2').textContent = z.slice(0,3).map(x=>x.zone).join(' · ')+' 먼저';
@@ -500,8 +504,10 @@ function exitCard(){
   document.getElementById('a3').innerHTML = `${mins}<em>분</em>`;
   const lo=Math.min(...D.waves.map(x=>x.excess)), hi=Math.max(...D.waves.map(x=>x.excess));
   document.getElementById('d3').innerHTML =
-    `${N(n)}대가 다 빠지는 데 걸리는 시간입니다. 2024년 7월 공연일에 평일 같은 시각보다 실제로 더 나간 차가
-     ${N(lo)}~${N(hi)}대였습니다. 20분 늦게 나오면 이 줄을 피합니다.<br>
+    `공연이 끝나면 세워 둔 차가 한꺼번에 움직입니다. ${N(n)}대가 출구를 모두 통과하는 데
+     ${mins}분이 걸립니다(반복 관측된 처리율 상한 ${cap}대/분으로 나눈 값).<br>
+     <b>끝나자마자 움직이면 이 줄 안에 섭니다. 20분쯤 더 머물다 나오면 상당수가 빠진 뒤입니다.</b><br>
+     2024년 7월 공연일에 평일 같은 시각보다 실제로 더 나간 차가 ${N(lo)}~${N(hi)}대였습니다.
      관람객수를 차량 수로 바꾸는 계수는 공개 데이터에 없어 직접 넣습니다.`;
 }
 
