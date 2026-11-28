@@ -104,6 +104,12 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   border-radius:13px 13px 0 0;background:var(--free);color:var(--on);line-height:1}
 .zrow b.x{background:var(--full)}
 .ansd{font-size:var(--step-small);color:var(--muted);margin-top:16px;line-height:1.55}
+.waitgrid{display:grid;grid-template-columns:auto auto;gap:10px 16px;
+  align-items:baseline;justify-content:start;margin-top:2px}
+.waitgrid span{font-size:var(--step-small);line-height:1.25;max-width:14ch}
+.waitgrid b{font-size:clamp(1.7rem,1.1rem + 1.6vw,2.5rem);font-weight:700;
+  letter-spacing:-.04em;line-height:1;white-space:nowrap}
+.waitgrid b em{font-style:normal;font-size:.44em;font-weight:600;letter-spacing:-.01em}
 
 
 /* ── 숫자 계단 ─────────────────────────────────────── */
@@ -255,8 +261,8 @@ footer b{color:#f2f2f2;font-weight:500}
         </div>
         <div>
           <h3 class="ansq">언제 출발할까?</h3>
-          <div class="ansa tnum" id="a3">—</div>
-          <b class="verd" id="v3">공연이 끝나고 차가 다 빠질 때까지</b>
+          <div class="waitgrid" id="a3"></div>
+          <b class="verd" id="v3"></b>
           <label for="cars" style="margin-top:14px">한꺼번에 나오는 차량 <span class="tnum" id="carsv"></span>대</label>
           <input type="range" id="cars">
           <div class="ansd" id="d3"></div>
@@ -501,12 +507,18 @@ function exitCard(){
   const cap=D.exit.observedCapPerMin, n=+document.getElementById('cars').value;
   const mins=Math.round(n/cap);
   document.getElementById('carsv').textContent=N(n);
-  document.getElementById('a3').innerHTML = `${mins}<em>분</em>`;
+  const rows=[0,20,40].filter(d=>d<mins).map(d=>({d, wait:mins-d}));
+  document.getElementById('a3').innerHTML = rows.map(r=>
+    `<span>${r.d===0?'공연 끝나고<br>바로 나서면':r.d+'분 쉬었다<br>나서면'}</span>`+
+    `<b class="tnum">${r.wait}<em>분</em></b>`).join('');
+  document.getElementById('v3').textContent =
+    `어느 쪽이든 주차장을 벗어나는 때는 끝나고 ${mins}분쯤으로 같습니다`;
   const lo=Math.min(...D.waves.map(x=>x.excess)), hi=Math.max(...D.waves.map(x=>x.excess));
   document.getElementById('d3').innerHTML =
-    `공연이 끝나면 세워 둔 차가 한꺼번에 움직입니다. ${N(n)}대가 출구를 모두 통과하는 데
-     ${mins}분이 걸립니다(반복 관측된 처리율 상한 ${cap}대/분으로 나눈 값).<br>
-     <b>끝나자마자 움직이면 이 줄 안에 섭니다. 20분쯤 더 머물다 나오면 상당수가 빠진 뒤입니다.</b><br>
+    `위 숫자는 <b>차 안에서 기다리는 시간</b>입니다. 공연이 끝나면 ${N(n)}대가 한꺼번에 움직이는데,
+     출구는 1분에 ${cap}대까지만 내보냅니다. 그래서 다 빠지는 데 ${mins}분이 걸립니다.<br>
+     <b>먼저 나선다고 빨리 못 갑니다.</b> 줄의 앞이 아니라 줄 안에 설 뿐입니다.
+     공원에서 시간을 보내다 나오면, 나가는 때는 비슷하면서 차 안에 갇히는 시간만 줄어듭니다.<br>
      2024년 7월 공연일에 평일 같은 시각보다 실제로 더 나간 차가 ${N(lo)}~${N(hi)}대였습니다.
      관람객수를 차량 수로 바꾸는 계수는 공개 데이터에 없어 직접 넣습니다.`;
 }
