@@ -92,6 +92,19 @@ pr = [(v[S["hi"]], v[S["lo"]]) for v in sy.values() if S["hi"] in v and S["lo"] 
 chk(f"{S['hi']}·{S['lo']} 동시 관측", len(pr), S["pairN"], "번")
 print(f"    → 두 구역을 직접 짝지어 비교하기엔 {S['pairN']}번뿐. 49%p 는 짝비교가 아니라 같은 조건 집계값이다")
 
+# 기관 홈페이지 참고표 — 원본 파일과 data.json 이 같은지
+ref = [r for r in csv.DictReader(
+         l for l in open(R/"zone_reference.csv", encoding="utf-8") if not l.startswith("#"))]
+chk("공식 안내 참고표 행수", len(ref), len(D["zoneRef"]), "행")
+chk("참고표 면수 합계", sum(int(r["spaces"]) for r in ref),
+    sum(r["spaces"] for r in D["zoneRef"]), "면")
+known = {z for r in ref for z in r["zones"].split("\u00b7")}
+missing = sorted({z["zone"] for z in D["zones"]} - known)
+chk("안내에 없는 구역", ",".join(missing), "P10,P8,P9")   # 화면에 그렇게 적었다
+hi_zone = D["zones"][0]["zone"]
+chk("가장 많이 찬 구역이 안내 밖인가", hi_zone not in known, True)
+print(f"    → 혼잡도 데이터의 구역 중 공식 주차 안내에 없는 곳: {', '.join(missing)}")
+
 # 출차 상한
 o5 = collections.Counter()
 for r in inout:

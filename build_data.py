@@ -187,6 +187,12 @@ for d in days:
     month[d["date"][:7]] += 1
     if d["aud"] >= 10000: big[d["date"][:7]] += 1
 
+# 기관 홈페이지 '목적지별 주차장 안내' — 공공데이터 개방분이 아니라 참고자료다
+zone_ref = [r for r in csv.DictReader(
+              l for l in open(SRC/"zone_reference.csv", encoding="utf-8") if not l.startswith("#"))]
+for r in zone_ref: r["spaces"] = int(r["spaces"])
+ref_zones = {z for r in zone_ref for z in r["zones"].split("\u00b7")}
+
 data = {
   "meta": {"built": dt.date.today().isoformat(),
     "sources": [
@@ -224,6 +230,7 @@ data = {
     "excess": "'평일 대비 초과'는 공연일 17시 이후 실제 출차량에서 같은 시각 평일 평균을 뺀 값의 합이다. 대기열 길이가 아니라 더 나간 차의 수다",
     "cap": "'출차 처리율 상한'은 반복 관측된 상한값이지 설비의 물리적 최대치가 아니다. 정산·신호·진출입 동선이 함께 작용한 결과다",
   },
+  "zoneRef": zone_ref,
   "monthly": [{"month":m, "shows":month[m], "big":big[m]} for m in sorted(month)],
   "summary": {"showDays2025": len(days),
               "bigDays2025": sum(1 for d in days if d["aud"] >= 10000),
