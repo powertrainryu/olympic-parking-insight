@@ -217,23 +217,17 @@ data = {
     "capDays": capDays, "days": days,
   "method": {
     "unit": "혼잡도 '관측 1건'. 일수나 시간으로 가중하지 않았다",
-    "label": "만차/혼잡/원활은 기관이 원본 데이터에 직접 붙인 라벨이다. 다시 판정하지 않았다",
-    "window": f"{WINDOW[0]}~{WINDOW[1]}시 관측만 썼다. 전체 669건 중 이 창에 {sum(b['n'] for b in buckets)}건",
-    "why": "저녁 관측은 집단별 비중이 크게 달라(작은 공연일일수록 저녁 비중이 높음) 통제하지 않으면 작은 공연의 만차율이 낮게 나온다",
+    "label": "기관이 원본에 붙인 라벨을 그대로 썼다. 다시 판정하지 않았다",
+    "window": f"{WINDOW[0]}~{WINDOW[1]}시 관측만. 669건 중 {sum(b['n'] for b in buckets)}건",
+    "why": "저녁 관측 비중이 집단마다 크게 달라, 통제하지 않으면 작은 공연의 만차율이 낮게 나온다",
     "missing": "혼잡도·등록시각 결측 0건. 보간하지 않았다",
     "zoneMin": "구역별 집계는 관측 10건 이상인 구역만",
-    "sync": f"구역 간 격차는 같은 조건(1만+ 날·9~17시)에서 구역별로 모아 센 값이지, "
-            f"두 구역을 같은 순간에 짝지어 비교한 값이 아니다. "
-            f"다만 같은 날 같은 분에 3개 구역 이상을 함께 관측한 {zoneSync['multi']}묶음 중 "
-            f"{zoneSync['mixed']}묶음({zoneSync['mixedRate']}%)에서 만차인 구역과 그렇지 않은 구역이 함께 있었다. "
-            f"{zoneSync['hi']}와 {zoneSync['lo']}가 같은 분에 함께 찍힌 경우는 {zoneSync['pairN']}번뿐이라 "
-            f"두 구역의 직접 짝비교는 표본이 부족하다",
-    "capDays": f"상한 {cap}대/분에 닿은 날은 2024년 7월 공연일 {capDays['eventDays']}일 중 "
-               f"{capDays['atCap']}일이다. 나머지는 {', '.join(str(v) for v in capDays['rest'])}대/분. "
-               f"그 두 날({plateau[0]['date']}, {plateau[1]['date']})은 연이은 이틀이라 서로 독립된 사례로 보지 않는다",
-    "congYear": "혼잡도 원본 699행 중 2025년 669행만 썼다. 2026년 30행은 8월까지뿐이라 구간별 비교에 쓰지 않았다",
-    "excess": "'평일 대비 초과'는 공연일 17시 이후 실제 출차량에서 같은 시각 평일 평균을 뺀 값의 합이다. 대기열 길이가 아니라 더 나간 차의 수다",
-    "cap": "'출차 처리율 상한'은 반복 관측된 상한값이지 설비의 물리적 최대치가 아니다. 정산·신호·진출입 동선이 함께 작용한 결과다",
+    "sync": "같은 조건의 날들을 모아 센 값이지, 두 구역을 같은 순간에 짝지은 비교가 아니다",
+    "capDays": f"7월 공연일 {capDays['eventDays']}일 중 {capDays['atCap']}일, 그것도 연이은 이틀이다. "
+               f"나머지 {len(capDays['rest'])}일은 {min(capDays['rest'])}~{max(capDays['rest'])}대/분",
+    "congYear": "혼잡도 699행 중 2025년 669행만. 2026년 30행은 8월까지뿐이라 뺐다",
+    "excess": "공연일 17시 이후 출차량에서 같은 시각 평일 평균을 뺀 값. 대기열이 아니라 더 나간 차의 수다",
+    "cap": "반복 관측된 상한값이지 설비의 물리적 최대치가 아니다",
   },
   "zoneRef": zone_ref,
   "monthly": [{"month":m, "shows":month[m], "big":big[m]} for m in sorted(month)],
