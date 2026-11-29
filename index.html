@@ -138,8 +138,8 @@ input[type=range]{width:100%;margin:0;accent-color:var(--accent)}
 /* ── 표 ───────────────────────────────────────────── */
 table{width:100%;border-collapse:collapse;font-size:var(--step-small);
   font-variant-numeric:tabular-nums}
-caption{text-align:left;font-size:var(--step-small);color:var(--ink);padding-bottom:14px;
-  max-width:72ch;line-height:1.5}
+caption{caption-side:bottom;text-align:left;font-size:var(--step-small);color:var(--muted);
+  padding-top:13px;max-width:72ch;line-height:1.5}
 th,td{text-align:right;padding:11px 8px;border-bottom:1px solid rgba(10,10,10,.14)}
 th:first-child,td:first-child{text-align:left;font-variant-numeric:normal}
 thead th{font-weight:500;color:var(--ink)}
@@ -306,8 +306,7 @@ footer b{color:#f2f2f2;font-weight:500}
     <h2>공연이 열리느냐가<br>가릅니다</h2>
     <div class="land" id="land1"></div>
     <table>
-      <caption>09~17시 관측 기준 · 라벨은 기관이 원본에 붙인 것 ·
-        '5천 명 미만'과 '5천~1만 명'은 각 7일분이라 표본이 작습니다</caption>
+      <caption>09~17시 관측 · '5천 명 미만'과 '5천~1만 명'은 7일분뿐입니다</caption>
       <thead><tr><th>그날 관람객</th><th>일수</th><th>관측</th><th>만차 비율</th><th style="width:34%"></th></tr></thead>
       <tbody id="t1"></tbody>
     </table>
@@ -342,7 +341,7 @@ footer b{color:#f2f2f2;font-weight:500}
     <h2>구역마다 두 배 넘게 다릅니다</h2>
     <div class="marks" id="zoneMarks"></div>
     <table>
-      <caption>관람객 1만 명 이상인 날의 09~17시 관측만 · 관측 10건 이상인 구역만</caption>
+      <caption>관람객 1만 명 이상인 날의 09~17시 관측 · 10건 이상 관측된 구역만</caption>
       <thead><tr><th>구역</th><th>관측</th><th>만차 비율</th><th style="width:46%"></th></tr></thead>
       <tbody id="t2"></tbody>
     </table>
@@ -361,7 +360,7 @@ footer b{color:#f2f2f2;font-weight:500}
       </div>
       <div>
         <table>
-          <caption>공단 홈페이지 '목적지별 주차장 안내' — 공공데이터 개방분이 아닌 참고자료</caption>
+          <caption>공단 홈페이지 '목적지별 주차장 안내' — 공공데이터 개방분 아님</caption>
           <thead><tr><th>주차장</th><th>면수</th><th>가장 가까운 공연장</th><th>도보</th></tr></thead>
           <tbody id="tref"></tbody>
         </table>
@@ -384,8 +383,7 @@ footer b{color:#f2f2f2;font-weight:500}
         결과입니다.</p>
     </div>
     <table class="t-exit">
-      <caption>2024년 7월 공연일마다의 퇴장 물결 · '평일 대비 초과'는 공연일 17시 이후 출차량에서
-        같은 시각 평일 평균을 뺀 값의 합이며, 대기열 길이가 아니라 더 나간 차의 수입니다</caption>
+      <caption>2024년 7월 공연일 · '평일 대비 초과'는 더 나간 차의 수입니다</caption>
       <thead><tr><th>공연일</th><th>최대<br>대/분</th><th>상한 근처<br>분</th><th>몰린 구간</th>
         <th>평일 대비<br>초과 출차</th></tr></thead>
       <tbody id="t3"></tbody>
@@ -483,10 +481,10 @@ function boot(){
   const hi=D.zones[0], lo=D.zones[D.zones.length-1];
   const mk=(z,cls,note)=>`<div class="mark ${cls}"><b>${z.zone}</b><div class="mtail">
       <span class="pct tnum">${z.fullRate}<em>%</em></span>
-      <span>${note} 관측 ${z.n}건.</span></div></div>`;
+      <span>${note} 관측 ${z.n}건</span></div></div>`;
   document.getElementById('zoneMarks').innerHTML =
-    mk(hi,'field-full',"관람객 1만 명 이상인 날 '만차' 라벨이 가장 많이 붙은 구역입니다.")
-  + mk(lo,'field-free',"같은 조건에서 '만차' 라벨이 가장 적게 붙은 구역입니다.");
+    mk(hi,'field-full',"1만 명 이상인 날 가장 많이 찼던 구역 ·")
+  + mk(lo,'field-free',"같은 조건에서 가장 덜 찼던 구역 ·");
   document.getElementById('tref').innerHTML = D.zoneRef.map(r=>`<tr>
     <td>${r.lot}${r.zones!==r.lot?` <span class="small">(${r.zones})</span>`:''}</td>
     <td>${N(r.spaces)}면</td><td>${r.venue}</td><td>${r.walk}</td></tr>`).join('');
@@ -498,8 +496,7 @@ function boot(){
   document.getElementById('chart').innerHTML = chart(ex.surgeCurves, ex.observedCapPerMin, ex.surge);
   const p=ex.plateau;
   document.getElementById('capdesc').textContent =
-    '가로축은 시계가 아니라, 각 밤에 출차가 몰리기 시작한 때부터 흐른 시간입니다. '
-   +'굵은 선은 15분 이동평균, 옅은 선은 5분 단위 원시값, 점은 몰리는 구간이 끝난 지점입니다.';
+    '가로축 0 = 출차가 몰리기 시작한 때 · 굵은 선 15분 평균, 옅은 선 5분 원시값';
   document.getElementById('t3').innerHTML = D.waves.map(w=>`<tr>
     <td>${w.date.slice(5)} (${w.dow})</td><td>${w.maxPerMin}</td>
     <td>${w.minutesAtCap||'—'}</td>
