@@ -342,7 +342,7 @@ footer b{color:#f2f2f2;font-weight:500}
         <p class="small" id="syncNote"></p>
         <p class="small">가장 많이 찼던 P10·P9·P8은 공식 안내가 꼽은 '공연장에서 가장 가까운 주차장' 일곱 곳에
           들어 있지 않습니다. 가장 덜 찼던 P1A·P1B는 562면으로 공원에서 가장 큰 주차장입니다.
-          <b>가까워서 차는 것이 아니라, 작아서 먼저 차는 쪽에 가깝습니다.</b></p>
+          다만 P10·P9·P8의 면수가 공개돼 있지 않아, 이 차이의 원인은 확인할 수 없습니다.</p>
         <table style="margin-top:18px">
           <caption>기관 홈페이지 '목적지별 주차장 안내' — 공공데이터 개방분이 아닌 참고자료</caption>
           <thead><tr><th>주차장</th><th>면수</th><th>가장 가까운 공연장</th><th>도보</th></tr></thead>
@@ -358,7 +358,7 @@ footer b{color:#f2f2f2;font-weight:500}
 
 <section>
   <div class="wrap stack">
-    <h2>출차는 분당 25대에서<br>더 오르지 않습니다</h2>
+    <h2>두 밤 모두<br>분당 25대에서 멈췄습니다</h2>
     <div class="narrow">
       <p>2024년 7월 분단위 입출차 21만 건에서 공연일 밤 출차를 그렸습니다.
         두 밤은 봉우리 시각이 한 시간 달라, <b>출차가 몰리기 시작한 때를 0분으로 맞춰</b> 겹쳤습니다.
@@ -525,7 +525,8 @@ function render(a){
   document.getElementById('a1').innerHTML =
     `<em>과거 10번 중</em> ${Math.round(b.fullRate/10)}번<em> 만차</em>`;
   document.getElementById('v1').textContent =
-    b.fullRate>=45 ? '지하철을 권합니다' : b.fullRate>=35 ? '여유 구역을 노리면 가능합니다' : '차로 가도 됩니다';
+    b.fullRate>=45 ? '대중교통을 함께 고려하세요' : b.fullRate>=35 ? '여유 구역을 함께 확인하세요'
+                   : '과거 기록상 만차 라벨 비율이 낮았던 구간입니다';
   document.getElementById('d1').innerHTML =
     `${b.label} 구간입니다. 비슷한 규모의 공연일 ${b.days}일을 ${b.n}번 관측했는데,
      그중 ${b.full}번이 '만차'였습니다(${b.fullRate}%). 혼잡 ${b.busy}번 · 원활 ${b.free}번.<br>
@@ -556,12 +557,13 @@ function exitCard(){
     ['파도가 지난 뒤',                     `${rng('afterPerMin')}<em>대/분</em>`],
   ].map(r=>`<span>${r[0]}</span><b class="tnum">${r[1]}</b>`).join('');
   document.getElementById('v3').textContent =
-    `바로 나서면 파도 한가운데, ${hi('minutes')}분쯤 뒤면 줄이 거의 없습니다`;
+    `바로 나서면 파도 한가운데, ${hi('minutes')}분쯤 뒤면 나가는 차가 크게 줄어듭니다`;
   const w=D.waves.map(x=>x.excess);
   document.getElementById('d3').innerHTML =
     `세 숫자는 2024년 7월 두 공연일에서 직접 센 값입니다.
      ${SG.map(s=>`${s.date.slice(5).replace('-','/')}은 ${s.from}부터 ${s.minutes}분 동안 ${N(s.cars)}대`).join(', ')}가 나갔습니다.
-     그 뒤로는 출구 능력의 3분의 1 아래로 떨어져 줄이 생기지 않습니다.<br>
+     그 뒤 30분 평균은 ${SG.map(g=>g.afterPerMin).join('·')}대/분으로, 출구 능력의 3분의 1 아래입니다.
+     대기 줄 자체를 잰 데이터는 없습니다.<br>
      <b>먼저 나선다고 늦게 나가지는 않습니다.</b> 먼저 나서면 빨리 빠져나가는 대신 차 안에서 기다리고,
      늦게 나서면 덜 기다리는 대신 늦게 나갑니다. 어느 쪽이 나은지는 이 데이터로 정하지 못합니다.<br>
      위 ${mins}분은 ${N(n)}대를 ${cap}대/분으로 나눈 값입니다. 주차장 전체가 비는 시간이지

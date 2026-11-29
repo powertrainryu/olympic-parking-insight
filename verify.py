@@ -111,12 +111,19 @@ for r in inout:
     o = (r["출차일시"] or "").strip()
     if o:
         t = dt.datetime.strptime(o, "%Y-%m-%d %H:%M"); o5[t.replace(minute=t.minute//5*5)] += 1
-best = []
+best = []; gaps = 0
 for d in ["2024-07-12","2024-07-13","2024-07-14","2024-07-20","2024-07-21","2024-07-27","2024-07-28"]:
-    v = [c for t, c in sorted(o5.items()) if t.strftime("%Y-%m-%d") == d]
-    best.append((round(max(sum(v[i:i+6])/6 for i in range(len(v)-5))/5, 1), d))
+    bb = sorted((t, c) for t, c in o5.items() if t.strftime("%Y-%m-%d") == d)
+    v = [c for _, c in bb]; ts = [t for t, _ in bb]
+    # 출차 0대인 5분 칸은 원본에 행이 없다. 연속된 30분 창만 센다.
+    win = [sum(v[i:i+6])/6 for i in range(len(v)-5)
+           if (ts[i+5] - ts[i]).total_seconds() == 25*60]
+    best.append((round(max(win)/5, 1), d))
+    gaps += sum(1 for a, b2 in zip(ts, ts[1:]) if (b2 - a).total_seconds() != 300)
 best.sort(reverse=True)
 chk("출차 처리율 상한 (30분 지속)", best[0][0], D["exit"]["observedCapPerMin"], " 대/분")
+print(f"    5분 칸이 끊긴 곳 {gaps}군데 — 전부 새벽이고 그 칸은 출차 0대라 행이 없다. "
+      f"연속된 30분 창만 써서 센 값이다")
 chk("상한 수준에 닿은 날", sum(1 for v, _ in best if v >= best[0][0]*0.95), D["capDays"]["atCap"], "일")
 chk("7월 공연일", len(best), D["capDays"]["eventDays"], "일")
 print(f"    1위 {best[0][1]} {best[0][0]}/분 · 2위 {best[1][1]} {best[1][0]}/분 — 연이은 이틀이라 서로 독립이라고 보지 않는다")
@@ -139,7 +146,7 @@ for g in D["exit"]["surge"]:
     chk(f"{d} 그동안 나간 차", sum(c for _, c in run), g["cars"], "대")
     chk(f"{d} 몰리기 시작", run[0][0].strftime("%H:%M"), g["from"])
 print("    파도가 끝난 뒤 30분은 " + " · ".join(f"{g['afterPerMin']}대/분" for g in D["exit"]["surge"])
-      + f" — 상한 {D['exit']['observedCapPerMin']}대/분보다 한참 아래라 줄이 생기지 않는다")
+      + f" — 상한 {D['exit']['observedCapPerMin']}대/분보다 한참 아래다 (대기열 자체는 재지 않았다)")
 
 print(f"\n{'─'*60}\n  통과 {ok} / 불일치 {fail}")
 json.dump({"checks": ok + fail, "passed": ok, "failed": fail},

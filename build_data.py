@@ -41,7 +41,11 @@ for d in EVENT_2407:
     b = sorted((t,c) for t,c in out5.items() if t.strftime("%Y-%m-%d")==d)
     v = [c for _,c in b]; ts = [t for t,_ in b]
     if len(v) < 6: continue
-    top = max(((sum(v[i:i+6])/6, ts[i]) for i in range(len(v)-5)), key=lambda x: x[0])
+    # 출차 0대인 5분 칸은 원본에 행이 없어 빠진다. 창이 실제로 연속된 30분일 때만 센다.
+    win = [(sum(v[i:i+6])/6, ts[i]) for i in range(len(v)-5)
+           if (ts[i+5] - ts[i]).total_seconds() == 25*60]
+    if not win: continue
+    top = max(win, key=lambda x: x[0])
     plateau.append({"date": d, "perMin": round(top[0]/5, 1), "from": top[1].strftime("%H:%M"),
                     "max5": max(v), "maxPerMin": round(max(v)/5, 1)})
 plateau.sort(key=lambda x: -x["perMin"])
@@ -71,9 +75,10 @@ for p in plateau[:2]:
     st, en = run[0][0], run[-1][0] + dt.timedelta(minutes=5)
     cars, mins = sum(c for _, c in run), len(run) * 5
     after = [c for t, c in b if en <= t < en + dt.timedelta(minutes=30)]
+    AFTER_SLOTS = 6   # 빠진 5분 칸은 출차 0대다. 있는 칸 수로 나누면 과대평가된다
     surge.append({"date": d, "from": st.strftime("%H:%M"), "to": en.strftime("%H:%M"),
                   "minutes": mins, "cars": cars, "perMin": round(cars / mins, 1),
-                  "afterPerMin": round(sum(after) / len(after) / 5, 1) if after else None})
+                  "afterPerMin": round(sum(after) / AFTER_SLOTS / 5, 1) if after else None})
     surge_curves[d] = {str(int((t - st).total_seconds() // 60)): c for t, c in b
                        if -20 <= (t - st).total_seconds() // 60 <= 70}
 surge.sort(key=lambda x: x["date"], reverse=True)
