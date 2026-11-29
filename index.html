@@ -92,7 +92,7 @@ label{display:block;font-size:var(--step-small);font-weight:500;margin-bottom:9p
 .plate label{color:var(--muted)}
 select{width:100%;padding:13px 14px;border:1px solid #cfcfcf;border-radius:0;background:var(--bg);
   color:var(--ink);font-family:inherit;font-size:var(--step-body)}
-input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=range]{width:100%;margin:0;accent-color:var(--accent)}
 .three{display:grid;gap:clamp(18px,2.4vw,30px);grid-template-columns:1fr}
 @media(min-width:800px){.three{grid-template-columns:repeat(3,1fr)}}
 .ansq{font-size:var(--step-lead);font-weight:600;letter-spacing:-.02em;margin:0 0 14px;line-height:1.15}
@@ -129,13 +129,18 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 /* ── 표 ───────────────────────────────────────────── */
 table{width:100%;border-collapse:collapse;font-size:var(--step-small);
   font-variant-numeric:tabular-nums}
-caption{text-align:left;font-size:var(--step-small);color:var(--ink);padding-bottom:14px}
+caption{text-align:left;font-size:var(--step-small);color:var(--ink);padding-bottom:14px;
+  max-width:72ch;line-height:1.5}
 th,td{text-align:right;padding:11px 8px;border-bottom:1px solid rgba(10,10,10,.14)}
 th:first-child,td:first-child{text-align:left;font-variant-numeric:normal}
 thead th{font-weight:500;color:var(--ink)}
 tbody tr:last-child td{border-bottom:none}
 td b{font-weight:600}
 @media(max-width:440px){th,td{padding:10px 4px;font-size:.92em}}
+/* 퇴장 물결 표 — 폰에서 '26.4대/분'이 두 줄로 쪼개지던 것 */
+.t-exit td{white-space:nowrap}
+@media(max-width:560px){.t-exit td,.t-exit th{padding-left:0;padding-right:0}
+  .t-exit td+td,.t-exit th+th{padding-left:9px}}
 .meter{display:block;height:24px;background:rgba(10,10,10,.08)}
 .meter i{display:block;height:100%;background:var(--ink)}
 .meter i.hot{background:var(--full)}
@@ -150,12 +155,17 @@ td b{font-weight:600}
 .mark{padding:clamp(26px,3.4vw,46px);min-height:clamp(180px,21vw,270px);
   display:flex;flex-direction:column;justify-content:space-between}
 .mark b{font-size:var(--step-display);font-weight:700;letter-spacing:-.05em;line-height:.85}
-.mark span{font-size:var(--step-small);margin-top:18px;max-width:30ch}
-.mark span b{line-height:1.05;vertical-align:-.04em}
+.mark .mtail{margin-top:18px}
+.mark .pct{display:block;font-size:clamp(1.6rem,1.1rem + 1.4vw,2.3rem);font-weight:700;
+  letter-spacing:-.045em;line-height:1;margin-bottom:11px}
+.mark .pct em{font-style:normal;font-size:.5em;font-weight:600;letter-spacing:-.01em}
+.mark span{display:block;font-size:var(--step-small);max-width:34ch}
 
 /* ── 목록 ─────────────────────────────────────────── */
 .menu{display:grid;gap:clamp(26px,3.4vw,52px);grid-template-columns:1fr}
 @media(min-width:800px){.menu{grid-template-columns:1fr 1fr}}
+.menu h3{margin-bottom:15px}
+.menu ul+h3{margin-top:clamp(30px,3.4vw,50px)}
 .menu ul{list-style:none;margin:0;padding:0}
 .menu li{padding:18px 20px 18px 46px;position:relative;line-height:1.45;background:var(--surface)}
 .menu li+li{margin-top:3px}
@@ -277,7 +287,7 @@ footer b{color:#f2f2f2;font-weight:500}
 
 <section>
   <div class="wrap stack">
-    <h2>네 숫자</h2>
+    <h2>네 숫자만 기억하면 됩니다</h2>
     <div class="steps" id="steps"></div>
   </div>
 </section>
@@ -290,28 +300,30 @@ footer b{color:#f2f2f2;font-weight:500}
         혼잡도 관측은 낮에 몰려 있어, 두 집단을 같은 시간창(09~17시)으로 맞춘 뒤 셌습니다.</p>
     </div>
     <table>
-      <caption>09~17시 관측 기준 · 라벨은 기관이 원본에 붙인 것</caption>
+      <caption>09~17시 관측 기준 · 라벨은 기관이 원본에 붙인 것 ·
+        '5천 명 미만'과 '5천~1만 명'은 각 7일분이라 표본이 작습니다</caption>
       <thead><tr><th>그날 관람객</th><th>일수</th><th>관측</th><th>만차 비율</th><th style="width:34%"></th></tr></thead>
       <tbody id="t1"></tbody>
     </table>
     <div class="narrow">
       <p>관측 시각을 통제한 결과, 관람객 규모보다 <b>공연 개최 여부에 따른 혼잡도 라벨 차이가 더 뚜렷하게</b>
-        나타났습니다. 공연 개최가 혼잡의 직접 원인이라고 단정한 것은 아닙니다.
+        나타났습니다. 공연 개최가 혼잡의 직접 원인이라고 단정한 것은 아닙니다 —
         행사·날씨·주말 여부가 함께 움직입니다.</p>
-      <p class="small">'5천 명 미만'과 '5천~1만 명'은 각각 7일분 관측이라 표본이 작습니다.</p>
     </div>
-    <details>
-      <summary>시간창을 맞추지 않으면 어떻게 달라지나</summary>
-      <div class="narrow" style="margin:14px 0 20px">
-        <p class="small">저녁 관측에는 만차가 거의 없는데, 작은 공연일일수록 저녁 관측 비중이 높습니다.
-          통제하지 않고 세면 작은 공연의 만차 비율이 실제보다 낮게 나옵니다.
-          처음 분석에서 '관람객 1만 명이 분기점'이라고 읽었던 것이 이 편향 때문이었습니다.</p>
+    <div class="two">
+      <div>
+        <h3>처음엔 관람객 1만 명이<br>분기점이라고 읽었습니다</h3>
+        <p style="margin-top:22px">저녁 관측에는 만차가 거의 없는데, 작은 공연일일수록
+          저녁 관측 비중이 높습니다. 통제하지 않고 세면 작은 공연의 만차 비율이
+          실제보다 낮게 나옵니다.</p>
       </div>
-      <table>
-        <thead><tr><th>그날 관람객</th><th>통제 전</th><th>통제 후</th><th>차이</th></tr></thead>
-        <tbody id="t1b"></tbody>
-      </table>
-    </details>
+      <div>
+        <table>
+          <thead><tr><th>그날 관람객</th><th>통제 전</th><th>통제 후</th><th>차이</th></tr></thead>
+          <tbody id="t1b"></tbody>
+        </table>
+      </div>
+    </div>
     <div class="narrow">
       <p class="lead">가설을 세우고, 편향을 찾고, 결론을 바꾼 기록입니다.
         지우지 않고 남겨 둡니다.</p>
@@ -333,26 +345,27 @@ footer b{color:#f2f2f2;font-weight:500}
       <tbody id="t2"></tbody>
     </table>
     <div class="narrow">
+      <p id="syncNote"></p>
       <p>빈 쪽이 남아 있으니 <b>분산을 유도할 여지</b>가 있습니다.
         다만 이 서비스로 실제 분산이 일어나는지는 아직 검증되지 않았습니다.</p>
     </div>
-    <details>
-      <summary>이 순위를 어디까지 믿을 수 있나</summary>
-      <div class="narrow" style="margin-top:14px">
-        <p class="small" id="syncNote"></p>
-        <p class="small">가장 많이 찼던 P10·P9·P8은 공식 안내가 꼽은 '공연장에서 가장 가까운 주차장' 일곱 곳에
-          들어 있지 않습니다. 가장 덜 찼던 P1A·P1B는 562면으로 공원에서 가장 큰 주차장입니다.
-          다만 P10·P9·P8의 면수가 공개돼 있지 않아, 이 차이의 원인은 확인할 수 없습니다.</p>
-        <table style="margin-top:18px">
-          <caption>기관 홈페이지 '목적지별 주차장 안내' — 공공데이터 개방분이 아닌 참고자료</caption>
+    <div class="two">
+      <div>
+        <h3>가장 자주 찬 세 구역은<br>공식 안내에 없습니다</h3>
+        <p style="margin-top:22px">가장 많이 찼던 P10·P9·P8은 공단이 꼽은 '공연장에서 가장 가까운
+          주차장' 일곱 곳에 들어 있지 않습니다. 가장 덜 찼던 P1A·P1B는 562면으로 공원에서 가장 큰
+          주차장입니다. 다만 P10·P9·P8의 면수가 공개돼 있지 않아, 이 차이의 원인은 확인할 수 없습니다.</p>
+        <p>이 순위는 <b>'상대적으로 덜 찼던 곳'</b>이지 '가장 좋은 자리'가 아닙니다.
+          그날의 운영 여부도 공개돼 있지 않습니다.</p>
+      </div>
+      <div>
+        <table>
+          <caption>공단 홈페이지 '목적지별 주차장 안내' — 공공데이터 개방분이 아닌 참고자료</caption>
           <thead><tr><th>주차장</th><th>면수</th><th>가장 가까운 공연장</th><th>도보</th></tr></thead>
           <tbody id="tref"></tbody>
         </table>
-        <p class="small">혼잡도 데이터에 나오는 <b>P8·P9·P10은 이 안내에도, 공식 주차 안내도에도 없습니다.</b>
-          면수를 모르니 왜 자주 차는지도 확정할 수 없습니다. 그날의 운영 여부도 공개돼 있지 않습니다.
-          이 순위는 <b>'상대적으로 덜 찼던 곳'</b>이지 '가장 좋은 자리'가 아닙니다.</p>
       </div>
-    </details>
+    </div>
   </div>
 </section>
 
@@ -371,50 +384,49 @@ footer b{color:#f2f2f2;font-weight:500}
       <div id="chart"></div>
       <figcaption id="capdesc"></figcaption>
     </figure>
-    <details>
-      <summary>선과 점은 무엇인가</summary>
-      <div class="narrow" style="margin-top:14px"><p class="small" id="capmore"></p></div>
-    </details>
-    <table>
-      <caption>공연일마다의 퇴장 물결</caption>
-      <thead><tr><th>공연일</th><th>최대</th><th>상한 근처</th><th>구간</th><th>평일 대비 초과 출차</th></tr></thead>
+    <table class="t-exit">
+      <caption>2024년 7월 공연일마다의 퇴장 물결 · '평일 대비 초과'는 공연일 17시 이후 출차량에서
+        같은 시각 평일 평균을 뺀 값의 합이며, 대기열 길이가 아니라 더 나간 차의 수입니다</caption>
+      <thead><tr><th>공연일</th><th>최대<br>대/분</th><th>상한 근처<br>분</th><th>몰린 구간</th>
+        <th>평일 대비<br>초과 출차</th></tr></thead>
       <tbody id="t3"></tbody>
     </table>
-    <details>
-      <summary>'평일 대비 초과 출차'가 무슨 뜻인가</summary>
-      <div class="narrow" style="margin-top:14px">
-        <p class="small">공연일 17시 이후 실제 출차량에서 같은 시각 평일 평균을 뺀 값의 합입니다.
-          대기열 길이가 아니라 더 나간 차의 수입니다.</p>
-      </div>
-    </details>
   </div>
 </section>
 
 <section>
   <div class="wrap stack">
-    <h2>세는 방법과<br>더 열렸으면 하는 자료</h2>
+    <h2>세는 방법과<br>한계</h2>
     <div class="menu">
       <div>
-        <h3>추가 개방 제안</h3>
+        <h3>세는 방법</h3>
+        <ul id="method"></ul>
+      </div>
+      <div>
+        <h3>한계</h3>
+        <ul>
+          <li>분단위 입출차는 <b>2024년 7월분만</b>, 관람객수는 <b>2025년분만</b> 열려 있어 두 자료를
+            날짜로 이을 수 없습니다. 2024년 7월은 '무슨 일이 벌어지나', 2025년은 '얼마나 자주 일어나나'로
+            나눠 썼습니다</li>
+          <li>'만차 비율'은 같은 조건의 과거 관측 중 '만차' 라벨이 차지한 비율입니다.
+            그날 만차가 될 확률이 아닙니다</li>
+          <li><b>대기 줄의 길이를 잰 데이터는 없습니다.</b> 출차량으로 줄을 추정하지 않았습니다</li>
+          <li>만차 비율이 낮다고 그 구역이 최선은 아닙니다. P8·P9·P10은 면수도 위치도 공개돼 있지 않고,
+            그날의 운영 여부도 알 수 없습니다</li>
+          <li>이 서비스로 실제 분산이 일어나는지는 <b>아직 검증되지 않았습니다.</b>
+            분산 효과의 입증이 아니라 분산 유도 가능성의 제시입니다</li>
+        </ul>
+        <h3>더 열렸으면 하는 자료</h3>
         <ul>
           <li>분단위 입출차를 <b>2024년 7월 외의 기간</b>까지. 지금은 한 달뿐이라 계절·요일 비교가 안 됩니다</li>
           <li>입출차 기록에 <b>게이트 구분</b>. 어느 출구가 막히는지 알면 바로 손쓸 수 있습니다</li>
           <li>혼잡도를 라벨 대신 <b>구역별 잔여 면수</b>로. 지금은 '만차'가 몇 대 부족인지 모릅니다</li>
-          <li>연계 정보에 설명대로 <b>차량 대수와 날씨</b>를 실제로 포함</li>
+          <li>연계 정보에 설명대로 <b>차량 대수와 날씨</b>를 실제로 포함. 받아 보면 공연명과 관람객수뿐입니다</li>
           <li>혼잡도 데이터에만 나오는 <b>P8·P9·P10의 위치와 면수</b>. 공식 주차 안내와 안내도에 없어
             가장 자주 차는 구역인데도 어디인지, 몇 면인지 알 수 없습니다</li>
         </ul>
       </div>
     </div>
-    <details>
-      <summary>세는 방법 — 집계 단위, 쓴 시간창, 결측 처리</summary>
-      <ul id="method" style="margin-top:14px"></ul>
-      <div class="narrow" style="margin-top:18px">
-        <p class="small">연계 정보를 실제로 받아 보면 차량 대수와 날씨가 들어 있지 않습니다. 공연명과 관람객수뿐입니다.
-          분단위 입출차는 2024년 7월분만, 관람객수는 2025년분만 있어 두 자료를 날짜로 이을 수 없습니다.
-          그래서 2024년 7월은 무슨 일이 벌어지나, 2025년은 얼마나 자주·크게 일어나나로 따로 씁니다.</p>
-      </div>
-    </details>
   </div>
 </section>
 
@@ -471,11 +483,12 @@ function boot(){
       <td>${d>0?'+':''}${d}%p</td></tr>`;}).join('');
 
   const hi=D.zones[0], lo=D.zones[D.zones.length-1];
+  const mk=(z,cls,note)=>`<div class="mark ${cls}"><b>${z.zone}</b><div class="mtail">
+      <span class="pct tnum">${z.fullRate}<em>%</em></span>
+      <span>${note} 관측 ${z.n}건.</span></div></div>`;
   document.getElementById('zoneMarks').innerHTML =
-    `<div class="mark field-full"><b>${hi.zone}</b><span>관람객 1만 명 이상인 날 만차 비율
-      <b>${hi.fullRate}%</b>. '만차' 라벨이 가장 많이 붙은 구역입니다. 관측 ${hi.n}건.</span></div>
-     <div class="mark field-free"><b>${lo.zone}</b><span>같은 조건에서 잰 만차 비율
-      <b>${lo.fullRate}%</b>. 가장 적게 붙은 구역입니다. 관측 ${lo.n}건.</span></div>`;
+    mk(hi,'field-full',"관람객 1만 명 이상인 날 '만차' 라벨이 가장 많이 붙은 구역입니다.")
+  + mk(lo,'field-free',"같은 조건에서 '만차' 라벨이 가장 적게 붙은 구역입니다.");
   document.getElementById('tref').innerHTML = D.zoneRef.map(r=>`<tr>
     <td>${r.lot}${r.zones!==r.lot?` <span class="small">(${r.zones})</span>`:''}</td>
     <td>${N(r.spaces)}면</td><td>${r.venue}</td><td>${r.walk}</td></tr>`).join('');
@@ -487,15 +500,12 @@ function boot(){
   document.getElementById('chart').innerHTML = chart(ex.surgeCurves, ex.observedCapPerMin, ex.surge);
   const p=ex.plateau;
   document.getElementById('capdesc').textContent =
-    '가로축은 시계가 아니라, 각 밤에 출차가 몰리기 시작한 때부터 흐른 시간입니다.';
-  document.getElementById('capmore').innerHTML =
-    `두 밤이 몰리기 시작한 시각은 ${ex.surge.map(g=>g.date+' '+g.from).join(', ')}입니다. `
-   +`굵은 선은 15분 이동평균, 옅은 선은 5분 단위 원시값, 점선은 30분 지속 최대치 ${ex.observedCapPerMin}대/분입니다. `
-   +`점은 몰리는 구간이 끝난 지점으로, 그 뒤로는 ${ex.surge.map(g=>g.afterPerMin).join('·')}대/분까지 떨어집니다.`;
+    '가로축은 시계가 아니라, 각 밤에 출차가 몰리기 시작한 때부터 흐른 시간입니다. '
+   +'굵은 선은 15분 이동평균, 옅은 선은 5분 단위 원시값, 점은 몰리는 구간이 끝난 지점입니다.';
   document.getElementById('t3').innerHTML = D.waves.map(w=>`<tr>
-    <td>${w.date} (${w.dow})</td><td>${w.maxPerMin}대/분</td>
-    <td>${w.minutesAtCap?w.minutesAtCap+'분':'—'}</td>
-    <td>${w.from==='-'?'—':w.from+'~'+w.to}</td><td>+${N(w.excess)}대</td></tr>`).join('');
+    <td>${w.date.slice(5)} (${w.dow})</td><td>${w.maxPerMin}</td>
+    <td>${w.minutesAtCap||'—'}</td>
+    <td>${w.from==='-'?'—':w.from+'~'+w.to}</td><td>+${N(w.excess)}</td></tr>`).join('');
 
   const ML={unit:'집계 단위',label:'만차 판정',window:'쓴 시간창',why:'왜 통제했나',
             missing:'결측치',congYear:'쓴 연도',zoneMin:'구역 기준',sync:'구역 격차는 짝비교가 아니다',
@@ -504,10 +514,10 @@ function boot(){
     .map(k=>`<li><b>${ML[k]}</b>. ${D.method[k]}</li>`).join('');
   const S=D.zoneSync;
   document.getElementById('syncNote').innerHTML =
-    `위 순위는 같은 조건에서 구역별로 모아 센 값이고, 두 구역을 같은 순간에 맞대어 본 값은 아닙니다.
-     그래서 따로 확인했습니다. <b>같은 날 같은 분에 세 구역 이상을 함께 관측한 ${S.multi}번 중 ${S.mixed}번(${S.mixedRate}%)은
-     만차인 구역과 그렇지 않은 구역이 동시에 있었습니다.</b>
-     다만 ${S.hi}와 ${S.lo}가 같은 분에 함께 찍힌 경우는 ${S.pairN}번뿐이라, 두 구역만 직접 맞대어 보기에는 표본이 모자랍니다.`;
+    `위 순위는 같은 조건에서 구역별로 모아 센 값이고, 두 구역을 같은 순간에 맞댄 비교는 아닙니다
+     (${S.hi}와 ${S.lo}가 같은 분에 함께 찍힌 경우는 ${S.pairN}번뿐). 그래서 따로 확인했습니다.
+     <b>같은 날 같은 분에 세 구역 이상을 함께 관측한 ${S.multi}번 중 ${S.mixed}번(${S.mixedRate}%)은
+     만차인 구역과 그렇지 않은 구역이 동시에 있었습니다.</b>`;
   document.getElementById('srcs').innerHTML = D.meta.sources
     .map(x=>`${x.name} (${x.period}, ${x.rows}건)`).join('<br>');
   document.getElementById('built').textContent = '데이터 기준 '+D.meta.built;
@@ -558,7 +568,6 @@ function exitCard(){
   ].map(r=>`<span>${r[0]}</span><b class="tnum">${r[1]}</b>`).join('');
   document.getElementById('v3').textContent =
     `바로 나서면 파도 한가운데, ${hi('minutes')}분쯤 뒤면 나가는 차가 크게 줄어듭니다`;
-  const w=D.waves.map(x=>x.excess);
   document.getElementById('d3').innerHTML =
     `세 숫자는 2024년 7월 두 공연일에서 직접 센 값입니다.
      ${SG.map(s=>`${s.date.slice(5).replace('-','/')}은 ${s.from}부터 ${s.minutes}분 동안 ${N(s.cars)}대`).join(', ')}가 나갔습니다.
@@ -566,10 +575,8 @@ function exitCard(){
      대기 줄 자체를 잰 데이터는 없습니다.<br>
      <b>먼저 나선다고 늦게 나가지는 않습니다.</b> 먼저 나서면 빨리 빠져나가는 대신 차 안에서 기다리고,
      늦게 나서면 덜 기다리는 대신 늦게 나갑니다. 어느 쪽이 나은지는 이 데이터로 정하지 못합니다.<br>
-     위 ${mins}분은 ${N(n)}대를 ${cap}대/분으로 나눈 값입니다. 주차장 전체가 비는 시간이지
-     한 사람의 대기시간이 아닙니다. 2024년 7월 공연일에 평일 같은 시각보다 더 나간 차는
-     ${N(Math.min(...w))}~${N(Math.max(...w))}대였고, 관람객수를 차량 수로 바꾸는 계수는
-     공개 데이터에 없어 직접 넣습니다.`;
+     위 ${mins}분은 ${N(n)}대를 ${cap}대/분으로 나눈 값으로, 주차장 전체가 비는 시간이지
+     한 사람의 대기시간이 아닙니다. 관람객수를 차량 수로 바꾸는 계수는 공개 데이터에 없어 직접 넣습니다.`;
 }
 
 function chart(curves, cap, surge){
@@ -606,7 +613,7 @@ function chart(curves, cap, surge){
       +`<path d="${path(ser.v)}" fill="none" stroke="${col[ki]}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
     const e=ser.s.minutes, ye=ser.v[offs.indexOf(e)];
     if(ye!=null) o+=`<circle cx="${x(e)}" cy="${y(ye)}" r="5" fill="${col[ki]}"/>`
-      +`<text x="${x(e)+(ki?8:-8)}" y="${y(ye)+(ki?26:20)}" text-anchor="${ki?'start':'end'}" font-size="16" font-weight="700" `
+      +`<text x="${x(e)+(ki?13:-8)}" y="${y(ye)+(ki?-14:20)}" text-anchor="${ki?'start':'end'}" font-size="16" font-weight="700" `
       +`fill="${col[ki]}" style="paint-order:stroke;stroke:#eceeed;stroke-width:5px;stroke-linejoin:round">`
       +`${e}분에 끝</text>`;
     o+=`<text x="${P.l+4}" y="${P.t-16+ki*19}" font-size="17" font-weight="700" fill="${col[ki]}">${ser.name}</text>`;
