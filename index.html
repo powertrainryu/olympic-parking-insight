@@ -112,6 +112,15 @@ input[type=range]{width:100%;margin:0;accent-color:var(--accent)}
 .waitgrid b em{font-style:normal;font-size:.44em;font-weight:600;letter-spacing:-.01em}
 
 
+/* ── 착지 — 제목 다음에 숫자가 먼저 떨어진다 ────────── */
+.land{display:grid;gap:clamp(22px,3vw,52px);grid-template-columns:1fr}
+@media(min-width:720px){.land{grid-template-columns:1fr 1fr}}
+.land p{margin:0}
+.land b{display:block;font-size:clamp(3rem,6.5vw,6rem);font-weight:700;
+  letter-spacing:-.055em;line-height:.92}
+.land b em{font-style:normal;font-size:.36em;font-weight:600;letter-spacing:-.01em}
+.land span{display:block;font-size:var(--step-lead);margin-top:15px;max-width:22ch;line-height:1.3}
+
 /* ── 숫자 계단 ─────────────────────────────────────── */
 .steps{display:grid;gap:3px;grid-template-columns:1fr}
 @media(min-width:760px){.steps{grid-template-columns:repeat(4,1fr)}}
@@ -295,10 +304,7 @@ footer b{color:#f2f2f2;font-weight:500}
 <section class="field-pale">
   <div class="wrap stack">
     <h2>공연이 열리느냐가<br>가릅니다</h2>
-    <div class="narrow">
-      <p>2025년 공연 관람객수와 같은 날 주차장 혼잡도 기록을 날짜로 붙였습니다.
-        혼잡도 관측은 낮에 몰려 있어, 두 집단을 같은 시간창(09~17시)으로 맞춘 뒤 셌습니다.</p>
-    </div>
+    <div class="land" id="land1"></div>
     <table>
       <caption>09~17시 관측 기준 · 라벨은 기관이 원본에 붙인 것 ·
         '5천 명 미만'과 '5천~1만 명'은 각 7일분이라 표본이 작습니다</caption>
@@ -306,8 +312,10 @@ footer b{color:#f2f2f2;font-weight:500}
       <tbody id="t1"></tbody>
     </table>
     <div class="narrow">
-      <p>관측 시각을 통제한 결과, 관람객 규모보다 <b>공연 개최 여부에 따른 혼잡도 라벨 차이가 더 뚜렷하게</b>
-        나타났습니다. 공연 개최가 혼잡의 직접 원인이라고 단정한 것은 아닙니다 —
+      <p>2025년 공연 관람객수와 같은 날 주차장 혼잡도 기록을 날짜로 붙였습니다.
+        혼잡도 관측은 낮에 몰려 있어, 두 집단을 같은 시간창(09~17시)으로 맞춘 뒤 셌습니다.
+        그 결과 관람객 규모보다 <b>공연 개최 여부에 따른 차이가 더 뚜렷하게</b> 나타났습니다.</p>
+      <p>공연 개최가 혼잡의 직접 원인이라고 단정한 것은 아닙니다 —
         행사·날씨·주말 여부가 함께 움직입니다.</p>
     </div>
     <div class="two">
@@ -334,10 +342,6 @@ footer b{color:#f2f2f2;font-weight:500}
 <section>
   <div class="wrap stack">
     <h2>구역마다 두 배 넘게 다릅니다</h2>
-    <div class="narrow">
-      <p>관람객이 많은 날이라고 모든 구역이 같이 차지는 않습니다.
-        관측 시간대를 맞춰 세면, 만차 라벨 비율이 높았던 구역과 낮았던 구역이 뚜렷하게 갈립니다.</p>
-    </div>
     <div class="marks" id="zoneMarks"></div>
     <table>
       <caption>관람객 1만 명 이상인 날의 09~17시 관측만 · 관측 10건 이상인 구역만</caption>
@@ -345,6 +349,8 @@ footer b{color:#f2f2f2;font-weight:500}
       <tbody id="t2"></tbody>
     </table>
     <div class="narrow">
+      <p>관람객이 많은 날이라고 모든 구역이 같이 차지는 않습니다.
+        관측 시간대를 맞춰 세면, 만차 라벨 비율이 높았던 구역과 낮았던 구역이 뚜렷하게 갈립니다.</p>
       <p id="syncNote"></p>
       <p>빈 쪽이 남아 있으니 <b>분산을 유도할 여지</b>가 있습니다.
         다만 이 서비스로 실제 분산이 일어나는지는 아직 검증되지 않았습니다.</p>
@@ -372,6 +378,10 @@ footer b{color:#f2f2f2;font-weight:500}
 <section>
   <div class="wrap stack">
     <h2>두 밤 모두<br>분당 25대에서 멈췄습니다</h2>
+    <figure>
+      <div id="chart"></div>
+      <figcaption id="capdesc"></figcaption>
+    </figure>
     <div class="narrow">
       <p>2024년 7월 분단위 입출차 21만 건에서 공연일 밤 출차를 그렸습니다.
         두 밤은 봉우리 시각이 한 시간 달라, <b>출차가 몰리기 시작한 때를 0분으로 맞춰</b> 겹쳤습니다.
@@ -380,10 +390,6 @@ footer b{color:#f2f2f2;font-weight:500}
         실측 기반 지표로 씁니다. 설비의 물리적 최대치를 잰 것은 아닙니다.
         정산·신호·진출입 동선이 함께 작용한 결과입니다.</p>
     </div>
-    <figure>
-      <div id="chart"></div>
-      <figcaption id="capdesc"></figcaption>
-    </figure>
     <table class="t-exit">
       <caption>2024년 7월 공연일마다의 퇴장 물결 · '평일 대비 초과'는 공연일 17시 이후 출차량에서
         같은 시각 평일 평균을 뺀 값의 합이며, 대기열 길이가 아니라 더 나간 차의 수입니다</caption>
@@ -476,6 +482,11 @@ function boot(){
   document.getElementById('t1').innerHTML = D.buckets.map(b=>`<tr>
     <td>${b.label}</td><td>${b.days}</td><td>${b.n}</td><td><b>${b.fullRate}%</b></td>
     <td><span class="meter"><i style="width:${b.fullRate}%"></i></span></td></tr>`).join('');
+  const noShow=D.buckets[0], shown=D.buckets.slice(1).map(b=>b.fullRate);
+  document.getElementById('land1').innerHTML =
+    `<p><b class="tnum">${noShow.fullRate}<em>%</em></b><span>공연이 없는 날,
+       '만차' 라벨이 붙은 관측의 비율</span></p>
+     <p><b class="tnum">${Math.min(...shown)}~${Math.max(...shown)}<em>%</em></b><span>공연이 열린 날</span></p>`;
   const all=Object.fromEntries(D.bucketsAll.map(b=>[b.label,b.fullRate]));
   document.getElementById('t1b').innerHTML = D.buckets.map(b=>{
     const d=b.fullRate-all[b.label];
